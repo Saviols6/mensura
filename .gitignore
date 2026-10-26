@@ -1,0 +1,10 @@
+# Contatos da lista de espera nunca entram no repositório (LGPD)
+*.xlsx
+*.xls
+*contatos*
+*cadastros*
+*.pdf
+.env
+.vscode/
+Thumbs.db
+desktop.ini

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensura · QR por canal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body { margin: 0; background: #f5f2ea; color: #14201a; font: 16px/1.5 system-ui, sans-serif; }
+  main { width: min(560px, 100% - 32px); margin: 32px auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p { color: #4a5850; margin: 0 0 20px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 12px; border: 1.5px solid #dcd6c6; border-radius: 10px; font: inherit; background: #fff; }
+  #qr { margin: 24px auto 12px; width: fit-content; padding: 18px; background: #fff; border-radius: 16px; }
+  #link { word-break: break-all; text-align: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>QR por canal</h1>
+  <p>Um QR para cada lugar onde vocês divulgam. Mostre na tela do celular na abordagem direta. Registre cada canal em <code>registro-divulgacao.csv</code>.</p>
+  <label for="base">Link da landing page</label>
+  <input id="base" value="https://mensura-mvp.netlify.app/">
+  <label for="origem">Origem (sem espaço nem acento)</label>
+  <input id="origem" value="presencial-feira">
+  <div id="qr"></div>
+  <p id="link"></p>
+</main>
+<script>
+  const base = document.getElementById("base"), origem = document.getElementById("origem");
+  const box = document.getElementById("qr"), link = document.getElementById("link");
+  function gerar() {
+    const o = origem.value.toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    let url;
+    try { url = new URL(base.value); } catch (e) { link.textContent = "Link inválido"; box.innerHTML = ""; return; }
+    url.searchParams.set("origem", o || "direto");
+    box.innerHTML = "";
+    new QRCode(box, { text: url.toString(), width: 240, height: 240, colorDark: "#2f5597" });
+    link.textContent = url.toString();
+  }
+  base.addEventListener("input", gerar); origem.addEventListener("input", gerar); gerar();
+</script>
+</body>
+</html>

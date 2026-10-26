@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensura · Cotação inteligente para pequenos negócios</title>
+<meta name="description" content="Compare fornecedores pelo custo total (preço, frete e prazo) e veja o efeito da compra no caixa antes de fechar. Lista de espera aberta.">
+<meta property="og:title" content="Mensura · Cotação inteligente">
+<meta property="og:description" content="Pare de perder horas cotando material. Lista de espera aberta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5597'/%3E%3Cpath d='M8 23V9l8 8 8-8v14' stroke='%23f4d58d' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f2ea;
+    --paper-2: #ece7da;
+    --card: #ffffff;
+    --ink: #141a26;
+    --ink-2: #4a5466;
+    --ink-3: #7b8496;
+    --line: #dcd6c6;
+    --blue: #2f5597;
+    --blue-2: #4c72b0;
+    --blue-soft: #e4ebf6;
+    --amber: #f4d58d;
+    --amber-ink: #7a5300;
+    --red: #b4462f;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(20,32,26,.06), 0 12px 32px -12px rgba(20,32,26,.18);
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; }
+  h3 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .eyebrow {
+    font: 600 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-2);
+  }
+  .lead { font-size: clamp(17px, 1.6vw, 19px); color: var(--ink-2); max-width: 56ch; }
+
+  /* Botões */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 24px; border-radius: 999px; border: 0;
+    font: 600 16px/1 var(--body); text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px -8px rgba(47,85,151,.55); }
+  .btn-primary:hover { background: var(--blue-2); }
+  .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+  .btn:focus-visible, input:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+  /* Pills fixas (topo e base) */
+  .pill {
+    position: fixed; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px;
+    border: 0; border-radius: 999px; background: #f5f5f5; color: #1d1c1f;
+    font: 500 14px/1 var(--body); text-decoration: none; white-space: nowrap;
+    transition: background-color .15s ease, opacity .25s ease, transform .25s ease;
+  }
+  .pill:hover { background: #ebebeb; }
+  .pill:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .pill-top { top: 16px; }
+  .pill-bottom { bottom: 16px; background: #1d1c1f; color: #fff; font-weight: 600; }
+  .pill-bottom:hover { background: var(--blue); }
+  .pill-bottom.hide { opacity: 0; pointer-events: none; transform: translate(-50%, 12px); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #e0a526; box-shadow: 0 0 0 3px rgba(224,165,38,.22); }
+
+  /* Hero: wordmark [ MENSURA ⊕ ] */
+  .hero {
+    min-height: 100vh; min-height: 100svh; padding: 80px 16px;
+    display: grid; place-items: center; align-content: center; gap: 28px;
+    background: #ffffff; overflow: hidden;
+  }
+  .wordmark {
+    display: flex; align-items: center; justify-content: center; gap: .14em;
+    margin: 0; max-width: 100%;
+    font: 400 clamp(52px, 17vw, 280px)/1 "Anton", "Bebas Neue", Impact, sans-serif;
+    letter-spacing: .01em; text-transform: uppercase; color: #1d1c1f;
+  }
+  .wordmark .name { color: var(--blue); }
+  .compass { width: .8em; height: .8em; flex: none; overflow: visible; }
+  /* Só a agulha gira; o aro fica parado */
+  .compass .needle { transform-box: fill-box; transform-origin: center; will-change: transform; }
+  .tagline {
+    margin: 0; text-align: center; font: 500 clamp(20px, 2.6vw, 34px)/1.2 var(--display);
+    letter-spacing: -.01em; color: var(--ink-2);
+  }
+
+  /* Intro (dor + CTA + exemplo) */
+  .intro { background: #ffffff; padding-top: 24px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .intro h2.title { font-size: clamp(40px, 6.2vw, 72px); font-weight: 800; margin: 18px 0 22px; }
+  .intro h2.title mark { background: none; color: var(--blue); position: relative; white-space: nowrap; }
+  .intro h2.title mark::after {
+    content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .26em; z-index: -1;
+    background: var(--amber); border-radius: 4px; transform: rotate(-1deg);
+  }
+  .intro .lead { margin-bottom: 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .micro { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+  .who { margin-top: 34px; padding-left: 16px; border-left: 3px solid var(--blue); max-width: 52ch; }
+  .who p { font-size: 15.5px; color: var(--ink-2); }
+  .who b { color: var(--ink); }
+
+  /* Mock de comparação */
+  .mock { position: relative; }
+  .panel { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); border: 1px solid var(--line); padding: 22px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .panel-head strong { font: 700 17px/1.2 var(--display); }
+  .panel-head small { color: var(--ink-3); font-size: 13px; white-space: nowrap; }
+  .rows { display: grid; gap: 8px; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fbfaf6;
+  }
+  .row .name { font-weight: 600; font-size: 15px; }
+  .row .meta { grid-column: 1; font-size: 13px; color: var(--ink-2); }
+  .row .total { grid-row: 1 / span 2; grid-column: 2; text-align: right; font: 700 20px/1 var(--display); }
+  .row .total small { display: block; font: 500 11px/1.4 var(--body); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+  .row.best { border-color: var(--blue-2); background: var(--blue-soft); }
+  .row.best .total { color: var(--blue); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+  .tag.cheap { background: #fbe7e1; color: var(--red); }
+  .tag.win { background: var(--blue); color: #fff; }
+  .panel-foot { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-2); }
+  .panel-foot b { color: var(--blue); }
+  .float {
+    position: absolute; display: flex; gap: 10px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+    padding: 10px 14px; font-size: 13.5px; line-height: 1.35; max-width: 250px;
+  }
+  .float i { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-size: 16px; }
+  .float.f1 { top: -26px; right: -14px; }
+  .float.f1 i { background: #fff3d6; }
+  .float.f2 { bottom: -30px; left: -22px; }
+  .float.f2 i { background: var(--blue-soft); }
+  .illus { margin-top: 44px; text-align: center; font-size: 12px; color: var(--ink-3); }
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 64px; }
+    .float.f1 { right: 8px; } .float.f2 { left: 8px; }
+  }
+  @media (max-width: 480px) {
+    .float { position: static; margin-top: 10px; max-width: none; }
+    .illus { margin-top: 16px; }
+  }
+
+  /* Seções */
+  section { padding: 96px 0; }
+  .sec-head { max-width: 680px; margin-bottom: 48px; }
+  .sec-head h2 { margin: 12px 0 14px; }
+
+  .pains { background: var(--ink); color: #eef1f6; }
+  .pains .eyebrow { color: var(--amber); }
+  .pains .lead { color: #b7c0cf; }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pain { padding: 28px; border-radius: var(--radius); background: #1c2433; border: 1px solid #2a3446; }
+  .pain .n { font: 800 44px/1 var(--display); color: var(--amber); margin-bottom: 18px; }
+  .pain h3 { margin-bottom: 10px; color: #fff; }
+  .pain p { color: #b7c0cf; font-size: 16px; }
+  .pain .src { margin-top: 16px; font-size: 13px; color: #8a93a5; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .feat { grid-column: span 2; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .feat.wide { grid-column: span 3; }
+  .feat .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; margin-bottom: 18px; }
+  .feat .ico svg { width: 22px; height: 22px; }
+  .feat h3 { margin-bottom: 8px; }
+  .feat p { color: var(--ink-2); font-size: 16px; }
+  .honest { margin-top: 24px; display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; border-radius: 14px; background: var(--paper-2); color: var(--ink-2); font-size: 15.5px; }
+  .honest b { color: var(--ink); }
+  .honest-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; }
+  .honest-ico svg { width: 20px; height: 20px; }
+
+  /* A conta */
+  .math { background: var(--paper-2); }
+  .math-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .cost, .calc { border-radius: 22px; padding: 34px; }
+  .cost { background: var(--blue); color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .cost .label { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
+  .price { font: 800 clamp(52px, 7vw, 80px)/1 var(--display); letter-spacing: -.03em; margin-top: 10px; }
+  .price small { font-size: .3em; font-weight: 600; letter-spacing: 0; opacity: .8; }
+  .cost ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: #dbe4f3; font-size: 15.5px; }
+  .cost li::before { content: "✓"; color: var(--amber); font-weight: 700; margin-right: 10px; }
+  .calc { background: var(--card); border: 1px solid var(--line); }
+  .calc .label { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue-2); margin-bottom: 18px; }
+  .field { margin-bottom: 22px; }
+  .field label { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; font-size: 15.5px; margin-bottom: 10px; }
+  .field output { font: 700 18px/1 var(--display); color: var(--blue); white-space: nowrap; }
+  input[type=range] { width: 100%; accent-color: var(--blue); height: 28px; }
+  .result { padding: 20px; border-radius: 14px; background: var(--blue-soft); }
+  .result .big { font: 800 34px/1.1 var(--display); color: var(--blue); }
+  .result p { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
+  .result.neg { background: #fbf1df; }
+  .result.neg .big { color: var(--amber-ink); }
+  .fine { margin-top: 16px; font-size: 13px; color: var(--ink-3); }
+
+  /* Para quem */
+  .fit-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .fit { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px; }
+  .fit h3 { margin-bottom: 18px; }
+  .fit ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .fit li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; color: var(--ink-2); }
+  .fit li b { color: var(--ink); }
+  .fit.no { background: transparent; border-style: dashed; }
+  .ok { color: var(--blue-2); font-weight: 700; }
+  .x { color: var(--ink-3); font-weight: 700; }
+
+  /* Formulário */
+  .join { background: var(--ink); color: #eef1f6; }
+  .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .join .eyebrow { color: var(--amber); }
+  .join h2 { margin: 12px 0 16px; }
+  .join .lead { color: #b7c0cf; }
+  .steps { margin-top: 30px; display: grid; gap: 14px; color: #b7c0cf; font-size: 15.5px; }
+  .steps div { display: grid; grid-template-columns: 32px 1fr; gap: 10px; }
+  .steps span { width: 26px; height: 26px; border-radius: 50%; background: #2a3446; color: var(--amber); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  form.card { background: var(--card); color: var(--ink); border-radius: 22px; padding: 32px; }
+  .f-label { display: block; font-weight: 600; font-size: 15.5px; margin-bottom: 8px; }
+  .f-hint { font-size: 13.5px; color: var(--ink-3); margin: -4px 0 10px; }
+  input[type=text] {
+    width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    font: 400 16px var(--body); background: #fbfaf6; color: var(--ink);
+  }
+  input[type=text]:focus { border-color: var(--blue-2); outline: none; box-shadow: 0 0 0 4px var(--blue-soft); }
+  fieldset { border: 0; padding: 0; margin: 24px 0 0; }
+  legend { padding: 0; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt span {
+    display: grid; place-items: center; text-align: center; min-height: 56px; padding: 8px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: #fbfaf6; font-weight: 600; font-size: 15px; cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+  }
+  .opt input:checked + span { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .opt input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .consent { margin-top: 22px; display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); }
+  form .btn { width: 100%; margin-top: 22px; }
+  .err { margin-top: 12px; font-size: 14px; color: var(--red); min-height: 1.2em; }
+  .done { text-align: center; padding: 20px 4px; }
+  .done .big { font: 800 30px/1.1 var(--display); margin: 14px 0 10px; }
+  .done p { color: var(--ink-2); }
+  .done-ico { width: 60px; height: 60px; margin: 0 auto; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 28px; }
+
+  footer { padding: 40px 0 56px; font-size: 14px; color: var(--ink-3); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  @media (max-width: 920px) {
+    section { padding: 72px 0; }
+    .pain-grid, .math-grid, .fit-grid, .join-grid { grid-template-columns: 1fr; }
+    .feat, .feat.wide { grid-column: span 6; }
+    .join-grid { gap: 36px; }
+  }
+  @media (max-width: 480px) {
+    .opts { grid-template-columns: 1fr; }
+    .cost, .calc, .fit, form.card { padding: 24px; }
+  }
+
+  /* Entrada suave */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="pill pill-top" href="#lista" data-cta="topo"><span class="dot" aria-hidden="true"></span>Em construção · lista de espera aberta</a>
+</header>
+<a class="pill pill-bottom" id="pillCta" href="#lista" data-cta="pill">Quero testar</a>
+
+<main>
+  <!-- HERO: wordmark com bússola que aponta para o cursor -->
+  <section class="hero">
+    <h1 class="wordmark">
+      <span class="name">Mensura</span>
+      <svg class="compass" id="compass" viewBox="0 0 100 100" role="img" aria-label="Mensura">
+        <!-- Aro fixo com marcas dos pontos cardeais -->
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#1d1c1f" stroke-width="7"/>
+        <g stroke="#1d1c1f" stroke-width="6" stroke-linecap="round">
+          <path d="M50 12v8M50 80v8M12 50h8M80 50h8"/>
+        </g>
+        <!-- Agulha: metade norte cheia, metade sul vazada -->
+        <g class="needle" id="needle">
+          <path d="M50 20 L60 50 L40 50 Z" fill="#1d1c1f"/>
+          <path d="M40 50 L60 50 L50 80 Z" fill="#ffffff" stroke="#1d1c1f" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="50" cy="50" r="5" fill="#1d1c1f"/>
+        </g>
+      </svg>
+    </h1>
+    <p class="tagline">Cotação inteligente</p>
+  </section>
+
+  <!-- INTRO: dor, para quem, CTA -->
+  <section class="intro">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Para quem compra material em pequeno negócio</p>
+        <h2 class="title">Horas cotando material e no fim você fecha <mark>no olhômetro</mark>.</h2>
+        <p class="lead">O Mensura junta seus fornecedores e preços num lugar só, compara pelo <strong>custo total</strong> (preço, frete e prazo) e mostra o efeito da compra no caixa <strong>antes</strong> de você fechar.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#lista" data-cta="hero">Entrar na lista de espera
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#conta">Ver a conta</a>
+        </div>
+        <p class="micro">Produto em construção. Entrar na lista é grátis e não te compromete com nada.</p>
+        <div class="who">
+          <p><b>Se você precisa fazer cotação antes de comprar</b>, pedindo preço a mais de um fornecedor e repondo material toda semana, o Mensura foi feito para você.</p>
+        </div>
+      </div>
+
+      <div class="mock" aria-label="Exemplo ilustrativo de comparação no Mensura">
+        <div class="panel">
+          <div class="panel-head">
+            <strong>Luva nitrílica M · cx 100</strong>
+            <small>3 fornecedores</small>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <span class="name">Fornecedor A <span class="tag cheap">menor preço</span></span>
+              <span class="meta">R$ 38,90 + frete R$ 22,00 · chega em 7 dias</span>
+              <span class="total"><small>Custo total</small>R$ 60,90</span>
+            </div>
+            <div class="row">
+              <span class="name">Fornecedor C</span>
+              <span class="meta">R$ 41,00 + frete R$ 9,90 · chega em 4 dias</span>
+              <span class="total"><small>Custo total</small>R$ 50,90</span>
+            </div>
+            <div class="row best">
+              <span class="name">Fornecedor B <span class="tag win">melhor no total</span></span>
+              <span class="meta">R$ 44,50 · frete grátis · chega em 2 dias</span>
+              <span class="total"><small>Custo total</small>R$ 44,50</span>
+            </div>
+          </div>
+          <div class="panel-foot">
+            <span>Compras do mês no caixa: <b>R$ 1.284,50</b></span>
+            <span>Economia: <b>R$ 16,40</b></span>
+          </div>
+        </div>
+        <div class="float f1"><i aria-hidden="true">⏰</i><span><b>Luva M acabando.</b> Restam 2 caixas, repor até sexta.</span></div>
+        <div class="float f2"><i aria-hidden="true">↓</i><span><b>Preço caiu 8%</b> na resina do Fornecedor B.</span></div>
+        <p class="illus">Exemplo ilustrativo. O Mensura está em construção.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DORES -->
+  <section class="pains">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">O que ouvimos de quem compra</p>
+        <h2>Comprar material virou um trabalho à parte.</h2>
+        <p class="lead">Conversamos com uma clínica, uma loja de roupas, uma artista e uma costureira. As mesmas três coisas apareceram.</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain reveal">
+          <div class="n">01</div>
+          <h3>A busca come o dia</h3>
+          <p>Uma manhã ou uma tarde inteira procurando material. Na clínica, é parte do dia da secretária.</p>
+          <p class="src">Ouvido em 3 de 4 conversas</p>
+        </article>
+        <article class="pain reveal">
+          <div class="n">02</div>
+          <h3>Decide pelo costume</h3>
+          <p>Sem um jeito simples de comparar, a compra vai pro fornecedor de sempre ou pra quem atende primeiro no WhatsApp.</p>
+          <p class="src">Ouvido nas 4 conversas</p>
+        </article>
+        <article class="pain reveal">
+          <div class="n">03</div>
+          <h3>O mais barato sai mais caro</h3>
+          <p>Frete, prazo e confiança pesam tanto quanto o preço, mas ninguém consegue somar tudo de cabeça.</p>
+          <p class="src">Ouvido nas 4 conversas</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">O que o Mensura faz</p>
+        <h2>Tudo que você precisa para decidir, numa tela só.</h2>
+      </div>
+      <div class="feat-grid">
+        <article class="feat wide reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
+          <h3>Compara pelo custo total</h3>
+          <p>Preço, frete e prazo lado a lado. Você vê qual fornecedor sai mais barato de verdade, não só na etiqueta.</p>
+        </article>
+        <article class="feat wide reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Mostra o efeito no caixa</h3>
+          <p>Antes de fechar, você vê quanto a compra pesa no mês e quanto já economizou comparando.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div>
+          <h3>Fornecedores num lugar só</h3>
+          <p>Chega de planilha, caderno e print de conversa. Cada item com seus fornecedores e preços.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></div>
+          <h3>Avisa antes de acabar</h3>
+          <p>Você descobre que o item está no fim com tempo para comparar, não na correria.</p>
+        </article>
+        <article class="feat reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+          <h3>Avisa quando o preço muda</h3>
+          <p>Se um fornecedor subir ou baixar o preço, você fica sabendo antes da próxima compra.</p>
+        </article>
+      </div>
+      <div class="honest reveal">
+        <span class="honest-ico" aria-hidden="true">
+          <!-- Prancheta com check: você registra, o Mensura organiza -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>
+        </span>
+        <p><b>Sem mágica:</b> você registra os preços que recebe dos seus fornecedores, e o Mensura organiza, compara e avisa. No primeiro mês a gente te ajuda a cadastrar tudo, para você não começar do zero.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- A CONTA -->
+  <section class="math" id="conta">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">A conta</p>
+        <h2>Custa pouco. Faça a conta com os seus números.</h2>
+      </div>
+      <div class="math-grid">
+        <div class="cost reveal">
+          <div>
+            <p class="label">Custa</p>
+            <p class="price">R$ 39,90<small> /mês</small></p>
+            <p style="margin-top:10px;color:#dbe4f3">Uns R$ 1,33 por dia. Preço previsto para o lançamento.</p>
+          </div>
+          <ul>
+            <li>Teste grátis antes de pagar</li>
+            <li>Ajuda para cadastrar seus fornecedores no 1º mês</li>
+            <li>Suporte pelo WhatsApp</li>
+          </ul>
+        </div>
+        <div class="calc reveal">
+          <p class="label">Devolve</p>
+          <div class="field">
+            <label for="n">Compras de material por mês <output id="nOut" for="n">8</output></label>
+            <input id="n" type="range" min="1" max="40" value="8">
+          </div>
+          <div class="field">
+            <label for="d">Quanto cada compra fica mais barata no custo total <output id="dOut" for="d">R$ 10</output></label>
+            <input id="d" type="range" min="0" max="100" step="1" value="10">
+          </div>
+          <div class="result" id="res" aria-live="polite">
+            <div class="big" id="resBig">R$ 80/mês</div>
+            <p id="resTxt">O Mensura se paga e ainda sobram R$ 40,10. Fora as horas que você deixa de gastar procurando.</p>
+          </div>
+          <p class="fine">Simulação com os números que você escolher. Ainda não medimos a economia real, porque o produto está em construção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Para quem é</p>
+        <h2>Feito para quem compra sem ter equipe de compras.</h2>
+      </div>
+      <div class="fit-grid">
+        <div class="fit reveal">
+          <h3>É para você se…</h3>
+          <ul>
+            <li><span class="ok">✓</span><span><b>Você mesmo compra o material</b> do seu negócio, ou alguém da equipe compra por você.</span></li>
+            <li><span class="ok">✓</span><span><b>Repõe material com frequência</b>: insumos da clínica, peças da loja, tecido, aviamento, tinta.</span></li>
+            <li><span class="ok">✓</span><span><b>Compra de mais de um fornecedor</b> e às vezes fica na dúvida de onde sai melhor.</span></li>
+            <li><span class="ok">✓</span><span><b>Hoje anota tudo em planilha, caderno ou no WhatsApp</b>, e as informações se perdem.</span></li>
+          </ul>
+        </div>
+        <div class="fit no reveal">
+          <h3>Talvez não seja, se…</h3>
+          <ul>
+            <li><span class="x">✕</span><span>Você compra direto da fábrica, com fornecedor e preço fechados em contrato.</span></li>
+            <li><span class="x">✕</span><span>Sua empresa já tem um setor de compras com sistema próprio.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA DE ESPERA -->
+  <section class="join" id="lista">
+    <div class="wrap join-grid">
+      <div class="reveal">
+        <p class="eyebrow">Lista de espera</p>
+        <h2>Seja dos primeiros a testar.</h2>
+        <p class="lead">O Mensura ainda está em construção. Deixe um contato e a gente avisa quando o teste grátis abrir. Seu contato serve só para isso.</p>
+        <div class="steps">
+          <div><span>1</span><p>Você deixa seu WhatsApp ou e-mail.</p></div>
+          <div><span>2</span><p>Quando o teste abrir, a gente te chama, começando por Pernambuco.</p></div>
+          <div><span>3</span><p>Você testa de graça e decide se vale a pena.</p></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="card" id="form" novalidate>
+          <label class="f-label" for="contato">Seu WhatsApp ou e-mail</label>
+          <input id="contato" name="contato" type="text" autocomplete="email" inputmode="email" placeholder="(81) 9 9999-9999 ou voce@email.com" required>
+
+          <fieldset>
+            <legend class="f-label">De quantos fornecedores diferentes você compra seu material hoje?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="fornecedores" value="1"><span>Só de 1</span></label>
+              <label class="opt"><input type="radio" name="fornecedores" value="2-3"><span>2 ou 3</span></label>
+              <label class="opt"><input type="radio" name="fornecedores" value="4+"><span>4 ou mais</span></label>
+            </div>
+          </fieldset>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>Aceito que o Mensura guarde meu contato só para avisar quando o teste abrir. Posso pedir para apagar a qualquer momento <span id="lgpdContato"></span>.</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" id="submit">Entrar na lista de espera</button>
+          <p class="err" id="err" role="alert"></p>
+        </form>
+
+        <div class="card done" id="done" hidden style="background:var(--card);color:var(--ink);border-radius:22px;padding:40px 28px">
+          <div class="done-ico" aria-hidden="true">✓</div>
+          <p class="big">Você está na lista.</p>
+          <p>Quando o teste grátis abrir, a gente te chama nesse contato. Obrigado por ajudar a construir o Mensura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Mensura · Cotação inteligente para pequenos negócios</span>
+  </div>
+</footer>
+
+<script>
+/* ===== Configuração ===== */
+const CONFIG = {
+  // URL do Web App do Google Apps Script (backend/Code.gs). Vazio = modo de teste local, nada é enviado.
+  endpoint: "https://script.google.com/macros/s/AKfycbwOJYa-sJtX6S41_1qMc907Bk1EctWF-Q02i7MRATK4ruh-Wz5IfSUeL85uk6MimTRI/exec",
+  // E-mail ou WhatsApp onde a pessoa pede a exclusão dos dados (LGPD).
+  contatoLGPD: "mensuralive@gmail.com",
+};
+
+/* ===== Medição: viram → clicaram → cadastraram ===== */
+const params = new URLSearchParams(location.search);
+function store(kind, key, val) {
+  try { const s = window[kind]; if (val === undefined) return s.getItem(key); s.setItem(key, val); } catch (e) { return null; }
+}
+const origem = (params.get("origem") || params.get("utm_source") || store("sessionStorage", "mensura_origem") || "direto")
+  .toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direto";
+store("sessionStorage", "mensura_origem", origem);
+
+let visitante = store("localStorage", "mensura_vid");
+if (!visitante) {
+  visitante = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+  store("localStorage", "mensura_vid", visitante);
+}
+
+function send(payload, useBeacon) {
+  const body = JSON.stringify({ ...payload, origem, visitante, pagina: location.pathname });
+  if (!CONFIG.endpoint) { console.info("[Mensura] (teste local, não enviado)", body); return Promise.resolve(); }
+  if (useBeacon && navigator.sendBeacon) {
+    navigator.sendBeacon(CONFIG.endpoint, new Blob([body], { type: "text/plain" }));
+    return Promise.resolve();
+  }
+  return fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body });
+}
+const track = (tipo, detalhe) => send({ tipo, detalhe: detalhe || "" }, true);
+
+track("view");
+document.querySelectorAll("[data-cta]").forEach(el =>
+  el.addEventListener("click", () => track("cta_click", el.dataset.cta)));
+
+/* ===== Calculadora "custa X, devolve Y" ===== */
+const PRECO = 39.9;
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: v % 1 ? 2 : 0 });
+const n = document.getElementById("n"), d = document.getElementById("d");
+function calc() {
+  const compras = +n.value, dif = +d.value, devolve = compras * dif, saldo = devolve - PRECO;
+  document.getElementById("nOut").textContent = compras;
+  document.getElementById("dOut").textContent = brl(dif);
+  document.getElementById("resBig").textContent = brl(devolve) + "/mês";
+  const res = document.getElementById("res"), txt = document.getElementById("resTxt");
+  res.classList.toggle("neg", saldo < 0);
+  if (saldo >= 0) {
+    txt.textContent = `O Mensura se paga e ainda sobram ${brl(saldo)}. Fora as horas que você deixa de gastar procurando.`;
+  } else {
+    const falta = dif > 0 ? Math.ceil(PRECO / dif) : null;
+    txt.textContent = falta
+      ? `Ainda não se paga só no preço: precisaria de ${falta} compras assim por mês. Aí entra o tempo que você economiza.`
+      : "Sem diferença de preço, o ganho fica no tempo e na organização.";
+  }
+}
+n.addEventListener("input", calc); d.addEventListener("input", calc); calc();
+
+/* ===== Formulário ===== */
+if (CONFIG.contatoLGPD) document.getElementById("lgpdContato").textContent = (CONFIG.contatoLGPD.includes("@") ? "pelo e-mail " : "pelo ") + CONFIG.contatoLGPD;
+const form = document.getElementById("form"), err = document.getElementById("err"), btn = document.getElementById("submit");
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const isPhone = v => { const dg = v.replace(/\D/g, ""); return dg.length >= 10 && dg.length <= 13; };
+let started = false;
+form.addEventListener("focusin", () => { if (!started) { started = true; track("form_start"); } });
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  err.textContent = "";
+  const contato = form.contato.value.trim();
+  const forn = form.querySelector("input[name=fornecedores]:checked");
+  if (!isEmail(contato) && !isPhone(contato)) { err.textContent = "Confira o WhatsApp (com DDD) ou o e-mail."; form.contato.focus(); return; }
+  if (!forn) { err.textContent = "Escolha quantos fornecedores você usa hoje."; return; }
+  if (!document.getElementById("consent").checked) { err.textContent = "Para entrar na lista, marque o aceite."; return; }
+
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    await send({ tipo: "signup", contato, fornecedores: forn.value, consentimento: true }, false);
+    store("localStorage", "mensura_inscrito", "1");
+    form.hidden = true;
+    document.getElementById("done").hidden = false;
+  } catch (_) {
+    err.textContent = "Não conseguimos enviar. Confira sua conexão e tente de novo.";
+    btn.disabled = false; btn.textContent = "Entrar na lista de espera";
+  }
+});
+
+/* ===== Bússola: a agulha aponta para o cursor ===== */
+(() => {
+  const compass = document.getElementById("compass");
+  const needle = document.getElementById("needle");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasPointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduce) return; // sem animação
+
+  let cx = 0, cy = 0;        // centro da bússola na viewport
+  let target = 0, shown = 0; // ângulo-alvo e ângulo exibido (graus)
+
+  function measure() {
+    const r = compass.getBoundingClientRect();
+    cx = r.left + r.width / 2;
+    cy = r.top + r.height / 2;
+  }
+  measure();
+  addEventListener("resize", measure, { passive: true });
+  addEventListener("scroll", measure, { passive: true });
+
+  if (hasPointer) {
+    addEventListener("mousemove", e => {
+      // +90° porque a agulha em repouso aponta para cima, não para a direita
+      target = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI + 90;
+    }, { passive: true });
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = (now - last) / 1000;
+    last = now;
+    if (hasPointer) {
+      // Lerp pelo caminho mais curto: diferença normalizada para -180..180
+      const diff = ((target - shown) % 360 + 540) % 360 - 180;
+      shown += diff * 0.08;
+    } else {
+      shown += dt * 6; // touch: 1 volta a cada 60s
+    }
+    needle.style.transform = `rotate(${shown}deg)`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ===== Detalhes de interface ===== */
+// A pill "Quero testar" some quando o formulário já está na tela
+const pill = document.getElementById("pillCta");
+new IntersectionObserver(([x]) => pill.classList.toggle("hide", x.isIntersecting), { threshold: .2 })
+  .observe(document.getElementById("lista"));
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

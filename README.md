@@ -1,23 +1,27 @@
 # Mensura · Landing page e lista de espera
 
 ```
-site/index.html                      landing page (arquivo único)
-backend/Code.gs                      Apps Script que grava eventos e cadastros
+site/index.html                      landing page + pop-up da lista de espera (arquivo único, sem build)
+site/vendor/gsap/                    GSAP 3.15 (animações), local
+site/img/                            fotos do Wikimedia Commons (créditos em credits.json e no rodapé)
+backend/Code.gs                      Apps Script que envia o e-mail de confirmação
 operacao/qr.html                     gera um QR por canal de divulgação
 operacao/registro-divulgacao.csv     onde divulgaram e para quantas pessoas
-CLAUDE.md                            regras do projeto (o que pode e o que não pode prometer)
+CLAUDE.md / AGENTS.md                regras do projeto (o que pode e o que não pode prometer)
+PROGRESSO.md                         estado atual, arquitetura e pendências
 ```
 
-## 1. Backend (planilha privada)
-1. Crie uma Planilha Google **na conta de vocês, sem compartilhar**. Nome sugerido: `Mensura · lista de espera (PRIVADO)`.
-2. Extensões → Apps Script. Cole o conteúdo de `backend/Code.gs` e salve.
-3. Selecione a função `setup` e clique em Executar (autorize). Isso cria as abas `eventos`, `cadastros` e `resumo`.
-4. Implantar → Nova implantação → tipo **App da Web**. Executar como: **Eu**. Quem pode acessar: **Qualquer pessoa**. Copie a URL `.../exec`.
-5. Em `site/index.html`, preencha no objeto `CONFIG`:
-   - `endpoint`: a URL `.../exec`
-   - `contatoLGPD`: e-mail ou WhatsApp para pedidos de exclusão
+Rodar localmente: `python -m http.server 5500 --directory site` → http://localhost:5500 (em localhost tudo grava com origem `teste`).
 
-Com `endpoint` vazio a página funciona em modo de teste: nada é enviado, os eventos aparecem só no console.
+## 1. Backend
+**Banco (Supabase, projeto "mensura")**: tabelas `inscricoes` e `eventos` já criadas, com RLS (a página só insere).
+A chave publicável e a URL ficam no objeto `CONFIG` de `site/index.html`.
+
+**E-mail de confirmação (Apps Script)**: quando entra uma inscrição com e-mail, o Supabase chama o Apps Script, que envia pelo Gmail.
+1. No projeto do Apps Script, substitua o código por `backend/Code.gs` e salve.
+2. Configurações do projeto → Propriedades do script → adicione `SEGREDO` com o valor de `backend/segredo.local.txt` (arquivo local, fora do git).
+3. Selecione `testarEnvio` e clique em Executar (autorize o Gmail). Chega um e-mail de teste para você.
+4. Implantar → Gerenciar implantações → editar (lápis) → Versão: **Nova versão** → Implantar. A URL `.../exec` continua a mesma.
 
 ## 2. Publicar (grátis)
 - **Netlify Drop**: arraste a pasta `site/` em app.netlify.com/drop.
@@ -30,13 +34,13 @@ Nunca suba a planilha, exportações de cadastros ou prints com contatos.
 - Gere o QR em `operacao/qr.html` e mostre na tela do celular na abordagem direta.
 - Para cada canal, registre uma linha em `operacao/registro-divulgacao.csv` com o **alcance aproximado** (membros do grupo, pessoas na oficina, pessoas abordadas).
 - Turma, amigos e família: usem `?origem=teste`. Essa linha não conta como demanda.
-- A aba `resumo` mostra por origem: **viram** (visitantes únicos) → **clicaram** → **cadastraram**.
+- No Supabase (SQL Editor), `select * from privado.resumo_funil;` mostra por origem: **viram** (visitantes únicos) → **clicaram** → **abriram o form** → **cadastraram**.
 - Taxa de conversão para o relatório: `cadastros ÷ alcance aproximado do canal` (denominador do CSV), além de `cadastros ÷ visitantes`.
 
-A pergunta qualificadora ("de quantos fornecedores você compra?") alimenta a planilha de mercado: quem compra de 1 só fornecedor tem menos motivo para comparar (A5, Parte 3 e afirmação 1 da Parte 5).
+A pergunta qualificadora ("de quantos fornecedores você compra?") alimenta a análise de mercado: quem compra de 1 só fornecedor tem menos motivo para comparar (A5, Parte 3 e afirmação 1 da Parte 5).
 
 ## LGPD
 - Coletamos o mínimo: um contato, uma resposta e o aceite.
 - Uso exclusivo: avisar quando o teste abrir. Não compartilhar, não usar para outra coisa.
-- Pedido de exclusão: apagar a linha na aba `cadastros`.
-- Ao fim do projeto, apaguem a aba `cadastros`.
+- Pedido de exclusão: no SQL Editor, `delete from public.inscricoes where contato = '...';`.
+- Ao fim do projeto, apaguem os dados: `truncate public.inscricoes;`.

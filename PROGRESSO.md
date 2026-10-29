@@ -1,0 +1,61 @@
+# Mensura · progresso e passagem de bastão
+
+Arquivo vivo. Quem trabalhar no projeto (pessoa ou agente de código) **lê isto primeiro**, junto com `CLAUDE.md`
+(regras do que pode e não pode aparecer na página), e **atualiza a seção "Estado atual" ao terminar**.
+
+Última atualização: 2026-10-29
+
+## Como rodar localmente
+- Servidor estático na porta 5500: `python -m http.server 5500 --directory site` → http://localhost:5500/?origem=teste
+  (no Claude Code desktop, a configuração "site" em `.claude/launch.json` faz isso).
+- Em localhost (ou abrindo o arquivo direto) a página grava tudo com `origem = "teste"` automaticamente.
+  Depois de testar, apagar: `delete from public.inscricoes where origem='teste'; delete from public.eventos where origem='teste';`
+- Sem build: a página é um arquivo só, `site/index.html`. GSAP fica local em `site/vendor/gsap/` (v3.15.0).
+
+## Arquitetura
+| Parte | Onde | O que faz |
+| --- | --- | --- |
+| Landing | `site/index.html` | Página + pop-up (`<dialog id="modal">`) da lista de espera. Config no objeto `CONFIG` no topo do script. |
+| Banco | Supabase, projeto **mensura** (`rihvupejdslfuwysmzdq`, sa-east-1) | `public.inscricoes` (contato, tipo_contato, fornecedores, origem, visitante, consentimento) e `public.eventos` (view, cta_click, form_open, form_start). |
+| Acesso | RLS | A chave publicável só **insere**; ninguém lê pela API. Contato duplicado (mesmo e-mail/WhatsApp) volta 409 e a página mostra "Você já estava na lista". |
+| E-mail | gatilho `privado.pedir_email_confirmacao` → `backend/Code.gs` (Apps Script) | Inscrição com e-mail dispara `net.http_post` para o Apps Script, que envia a confirmação pelo Gmail `mensuralive@gmail.com` (limite 100/dia). WhatsApp não recebe mensagem automática (regra do projeto). |
+| Funil | `select * from privado.resumo_funil;` no SQL Editor | viram → clicaram → abriram o form → cadastraram, por origem. |
+| Segredo | `backend/segredo.local.txt` (no .gitignore) | Mesmo valor de `privado.config` chave `segredo`; vai em Propriedades do script `SEGREDO`. |
+
+## Estado atual
+Feito:
+- [x] Projeto Supabase "mensura" criado, tabelas + RLS + gatilho de e-mail + view do funil (migrations `lista_de_espera`, `pg_net_no_schema_extensions`).
+- [x] Inscrição pelo pop-up testada: grava em `inscricoes`; eventos chegam em `eventos`.
+- [x] Landing redesenhada (tom sóbrio, azul-marinho, General Sans), bússola mantida no hero lendo o cursor.
+- [x] Pop-up de inscrição (abre por todos os botões "Entrar na lista de espera"; o cartão da seção final pré-preenche o contato).
+- [x] GSAP instalado e usado (título com máscara, entradas por seção, parallax na foto do perfil).
+- [x] Skills instaladas: impeccable (`.claude/skills/impeccable`), taste-skill (`.agents/skills/design-taste-frontend`).
+
+Pendente (precisa de pessoa):
+- [ ] **Apps Script:** colar o novo `backend/Code.gs` no projeto atual, criar a propriedade `SEGREDO`
+      (valor em `backend/segredo.local.txt`), rodar `testarEnvio` uma vez para autorizar o Gmail, e em
+      Implantar → Gerenciar implantações → editar → **Nova versão** (mantém a mesma URL `/exec`).
+- [ ] Testar uma inscrição real com e-mail próprio (`?origem=teste`) e conferir se o e-mail chega.
+- [ ] Publicar: arrastar a pasta `site/` em Netlify → Deploys.
+- [ ] Commit (nada commitado ainda desta etapa).
+
+- [x] Inspetor da taste-skill: 0 FAIL em 1440/768/390
+      (`node .claude/skills/design-taste-frontend/scripts/inspect.mjs site/index.html`; capturas em `.taste-skill/inspect/`).
+      Avisos que ficaram: 19 tamanhos de fonte (parte vem dos fragmentos de interface), nenhum vídeo, um respiro antes da chamada final.
+- [x] Testado no navegador: pop-up abre, grava no Supabase, contato repetido mostra "Você já estava na lista". Linhas de teste apagadas.
+
+Pendente (pode ser feito por agente):
+- [ ] Reduzir a quantidade de tamanhos de fonte (meta: ~5 fora dos fragmentos de interface).
+- [ ] Planilha antiga do Apps Script deixou de receber dados; decidir se exporta o histórico para o Supabase.
+
+## Decisões tomadas (não reabrir sem motivo)
+- Banco: Supabase (projeto novo, gratuito). E-mail: Gmail via Apps Script (sem domínio próprio, Resend não serve).
+- Visual: sóbrio/corporativo, mantendo a bússola animada no hero.
+- Formulário: 1 contato (WhatsApp ou e-mail) + "De quantos fornecedores você compra?" + consentimento. Nada além disso (LGPD).
+- Fotos do universo dos clientes vêm do Wikimedia Commons, com crédito no rodapé (`site/img/credits.json`).
+
+## Para outro agente de código
+- Não colocar contatos reais em código, prints, relatórios ou nesta pasta.
+- Não commitar `backend/segredo.local.txt`.
+- Cada mudança na página: abrir em http://localhost:5500/?origem=teste e testar o pop-up.
+- Ao terminar, atualizar "Estado atual" acima com o que foi feito e o que ficou faltando.

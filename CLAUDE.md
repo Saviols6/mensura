@@ -3,6 +3,7 @@
 Projeto acadêmico (Design Thinking 2026.2) de Gabriel Dutra Chaves e Sávio Giovani.
 Mensura é um app de **cotação inteligente** para quem compra material em pequeno negócio.
 Fonte da verdade: `A5_Negocio_Gabriel_Savio.pdf` (A5) e `CP1_Relatorio` (CP1). Se houver conflito, vale o A5 (mais recente).
+**Leia também `PROGRESSO.md`** (estado atual, arquitetura, pendências) e atualize-o ao terminar.
 
 ## Idioma e tom
 - Tudo em português do Brasil, linguagem de balcão: direta, sem jargão de startup ("procurement", "SaaS", "B2B" não aparecem para o público).
@@ -44,7 +45,8 @@ Fonte da verdade: `A5_Negocio_Gabriel_Savio.pdf` (A5) e `CP1_Relatorio` (CP1). S
 - Pergunta qualificadora: "De quantos fornecedores diferentes você compra?" — mede o que o A5 diz que importa
   (quem compra de mais de um fornecedor e trocaria por preço).
 - A página deixa claro que é lista de espera de produto em construção.
-- Contatos ficam numa planilha privada, **fora de qualquer arquivo entregue ou commitado**. Uso exclusivo para o retorno prometido.
+- Contatos ficam no Supabase (projeto "mensura", tabela `inscricoes`, leitura bloqueada por RLS), **fora de qualquer arquivo entregue ou commitado**. Uso exclusivo para o retorno prometido.
+- E-mail de confirmação automático só para quem deixou e-mail (via Apps Script/Gmail). Nada automático por WhatsApp.
 - Nunca colocar contatos reais em código, prints, relatórios ou nesta pasta.
 
 ## Medição
@@ -54,7 +56,9 @@ Fonte da verdade: `A5_Negocio_Gabriel_Savio.pdf` (A5) e `CP1_Relatorio` (CP1). S
 - Taxa de conversão só é reportada com o denominador (alcance aproximado do canal).
 
 ## Estrutura
-- `site/index.html` — a landing page (arquivo único, sem build). Configuração no objeto `CONFIG` no topo do script.
-- `backend/Code.gs` — Google Apps Script que grava eventos e cadastros na planilha privada.
+- `site/index.html` — a landing page (arquivo único, sem build) com o pop-up da lista de espera. Configuração no objeto `CONFIG` no topo do script. GSAP local em `site/vendor/gsap/`, fotos em `site/img/` (créditos em `credits.json`).
+- Supabase "mensura" — tabelas `inscricoes` e `eventos`; funil em `privado.resumo_funil`.
+- `backend/Code.gs` — Google Apps Script que só envia o e-mail de confirmação (chamado pelo gatilho do Supabase).
+- Preview local: `python -m http.server 5500 --directory site` → http://localhost:5500/?origem=teste
 - `operacao/` — registro de divulgação e gerador de QR por canal.
 - Publicado em https://mensura-mvp.netlify.app (Netlify Drop: atualizar arrastando a pasta `site/` em Deploys).

@@ -1,121 +1,67 @@
 /**
- * Mensura · backend da lista de espera (Google Apps Script).
+ * Mensura · e-mail de confirmação da lista de espera (Google Apps Script).
  *
- * Grava numa planilha PRIVADA:
- *   - "eventos":   view, cta_click, form_start (sem dado pessoal)
- *   - "cadastros": contato + resposta da pergunta qualificadora (dado pessoal, LGPD)
- *   - "resumo":    funil por origem (viram → clicaram → cadastraram)
+ * As inscrições e o funil ficam no Supabase (projeto "mensura"). Quando entra uma
+ * inscrição com e-mail, um gatilho do banco chama este Web App, que envia a
+ * confirmação a partir da conta Google dona do script (limite do Gmail: 100/dia).
  *
- * Como publicar: ver README.md, seção "Backend".
+ * Configuração: Configurações do projeto → Propriedades do script → SEGREDO
+ * (mesmo valor de privado.config 'segredo' no Supabase; ver backend/segredo.local.txt).
  */
 
-const ABAS = {
-  eventos: ["data", "tipo", "origem", "visitante", "detalhe", "pagina"],
-  cadastros: ["data", "contato", "fornecedores", "origem", "visitante", "consentimento"],
-};
-const TIPOS_EVENTO = ["view", "cta_click", "form_start"];
+const REMETENTE = "Mensura";
+const CONTATO_LGPD = "mensuralive@gmail.com";
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
-    const agora = new Date();
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const segredo = PropertiesService.getScriptProperties().getProperty("SEGREDO");
+    if (!segredo || d.segredo !== segredo) return resposta({ ok: false });
+    if (d.tipo !== "confirmacao" || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || "")) return resposta({ ok: false });
 
-    if (d.tipo === "signup") {
-      if (!d.contato || d.consentimento !== true) return resposta({ ok: false });
-      ss.getSheetByName("cadastros").appendRow([
-        agora, limpa(d.contato, 120), limpa(d.fornecedores, 10), limpa(d.origem, 40), limpa(d.visitante, 60), "sim",
-      ]);
-    } else if (TIPOS_EVENTO.indexOf(d.tipo) !== -1) {
-      ss.getSheetByName("eventos").appendRow([
-        agora, d.tipo, limpa(d.origem, 40), limpa(d.visitante, 60), limpa(d.detalhe, 40), limpa(d.pagina, 80),
-      ]);
-    }
+    MailApp.sendEmail({
+      to: d.email,
+      name: REMETENTE,
+      replyTo: CONTATO_LGPD,
+      subject: "Você está na lista de espera do Mensura",
+      htmlBody: corpoHtml(),
+      body: corpoTexto(),
+    });
     return resposta({ ok: true });
   } catch (err) {
     return resposta({ ok: false });
-  } finally {
-    lock.releaseLock();
   }
 }
 
-// Evita injeção de fórmula: "+5581..." ou "=..." viraria fórmula na planilha.
-function limpa(v, max) {
-  const s = String(v == null ? "" : v).slice(0, max);
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+function corpoTexto() {
+  return [
+    "Olá!",
+    "",
+    "Sua inscrição na lista de espera do Mensura foi confirmada.",
+    "",
+    "O Mensura ainda está em construção. Quando o teste grátis abrir, a gente te avisa por este e-mail, começando por Pernambuco.",
+    "",
+    "Seu contato serve só para esse aviso. Para sair da lista e apagar seus dados, é só responder este e-mail.",
+    "",
+    "Equipe Mensura",
+  ].join("\n");
+}
+
+function corpoHtml() {
+  return '<div style="font-family:Arial,Helvetica,sans-serif;color:#0f1b2d;max-width:520px;margin:0 auto;padding:24px;line-height:1.6">'
+    + '<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#1f3a63;margin:0 0 16px"><b>Mensura</b> · Cotação inteligente</p>'
+    + '<h1 style="font-size:22px;margin:0 0 12px">Você está na lista de espera.</h1>'
+    + '<p style="margin:0 0 12px">O Mensura ainda está em construção. Quando o teste grátis abrir, a gente te avisa por este e-mail, começando por Pernambuco.</p>'
+    + '<p style="margin:0 0 24px;color:#4a5568">Seu contato serve só para esse aviso. Para sair da lista e apagar seus dados, é só responder este e-mail.</p>'
+    + '<p style="margin:0;color:#4a5568">Equipe Mensura</p>'
+    + '</div>';
 }
 
 function resposta(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Rode uma vez pelo editor (Executar → setup) para criar as abas, o resumo e a atualização automática. */
-function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  Object.keys(ABAS).forEach(nome => {
-    const aba = ss.getSheetByName(nome) || ss.insertSheet(nome);
-    aba.getRange(1, 1, 1, ABAS[nome].length).setValues([ABAS[nome]]).setFontWeight("bold");
-    aba.setFrozenRows(1);
-  });
-  if (!ss.getSheetByName("resumo")) ss.insertSheet("resumo", 0);
-
-  // Remove a aba vazia padrão ("Página1" / "Sheet1")
-  ["Página1", "Sheet1"].forEach(nome => {
-    const aba = ss.getSheetByName(nome);
-    if (aba && aba.getLastRow() === 0) ss.deleteSheet(aba);
-  });
-
-  // Recalcula o resumo a cada 30 min (sem duplicar o gatilho)
-  ScriptApp.getProjectTriggers()
-    .filter(t => t.getHandlerFunction() === "atualizarResumo")
-    .forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger("atualizarResumo").timeBased().everyMinutes(30).create();
-
-  atualizarResumo();
-}
-
-/** Menu "Mensura" na planilha, para atualizar o resumo na hora. */
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu("Mensura").addItem("Atualizar resumo", "atualizarResumo").addToUi();
-}
-
-/**
- * Funil por origem calculado no script (sem fórmulas, funciona em qualquer idioma da planilha).
- * viram = visitantes únicos; clicaram = visitantes únicos que clicaram; cadastraram = linhas em "cadastros".
- */
-function atualizarResumo() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const eventos = ss.getSheetByName("eventos").getDataRange().getValues().slice(1);
-  const cadastros = ss.getSheetByName("cadastros").getDataRange().getValues().slice(1);
-
-  const porOrigem = {};
-  const linha = o => porOrigem[o] || (porOrigem[o] = { viram: new Set(), clicaram: new Set(), cadastraram: 0 });
-  eventos.forEach(([, tipo, origem, visitante]) => {
-    if (!origem) return;
-    if (tipo === "view") linha(origem).viram.add(visitante);
-    if (tipo === "cta_click") linha(origem).clicaram.add(visitante);
-  });
-  cadastros.forEach(([, , , origem]) => { if (origem) linha(origem).cadastraram++; });
-
-  const taxa = (a, b) => (b ? a / b : "");
-  const linhas = Object.keys(porOrigem).sort().map(o => {
-    const x = porOrigem[o];
-    return [o, x.viram.size, x.clicaram.size, x.cadastraram, taxa(x.cadastraram, x.clicaram.size), taxa(x.cadastraram, x.viram.size)];
-  });
-
-  const r = ss.getSheetByName("resumo");
-  r.clear();
-  r.getRange("A1:F1").setValues([[
-    "origem", "viram (visitantes únicos)", "clicaram no botão", "cadastraram", "clique → cadastro", "visita → cadastro",
-  ]]).setFontWeight("bold");
-  if (linhas.length) {
-    r.getRange(2, 1, linhas.length, 6).setValues(linhas);
-    r.getRange(2, 5, linhas.length, 2).setNumberFormat("0.0%");
-  }
-  r.getRange("H1").setValue("Ignore a linha \"teste\" (turma, amigos e família não contam como demanda).");
-  r.getRange("H2").setValue("Atualizado em " + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), "dd/MM/yyyy HH:mm"));
-  r.setFrozenRows(1);
-  r.autoResizeColumns(1, 6);
+/** Rode uma vez pelo editor (Executar → testarEnvio) para autorizar o envio de e-mail. */
+function testarEnvio() {
+  MailApp.sendEmail({ to: Session.getActiveUser().getEmail(), name: REMETENTE, subject: "Teste · confirmação Mensura", htmlBody: corpoHtml(), body: corpoTexto() });
 }

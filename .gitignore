@@ -8,3 +8,13 @@
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Segredos locais (Apps Script <-> Supabase)
+*.local.txt
+
+# Saídas locais da taste-skill (screenshots do inspetor)
+.taste-skill/
+
+# Configuração pessoal do Claude Code e binário do impeccable (reinstalar com: npx impeccable install)
+.claude/settings.local.json
+.claude/skills/impeccable/scripts/bin/

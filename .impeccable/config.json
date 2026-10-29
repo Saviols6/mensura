@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-10-29T22:47:29.588Z",
+        "reason": "Painéis do hero (.bento > .card, avisos dentro do cartão) seguem a referência de hero enviada pelo usuário em 2026-10-29"
+      }
+    ]
+  }
+}

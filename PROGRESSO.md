@@ -27,6 +27,12 @@ Feito:
 - [x] Projeto Supabase "mensura" criado, tabelas + RLS + gatilho de e-mail + view do funil (migrations `lista_de_espera`, `pg_net_no_schema_extensions`).
 - [x] Inscrição pelo pop-up testada: grava em `inscricoes`; eventos chegam em `eventos`.
 - [x] Landing redesenhada (tom sóbrio, azul-marinho, General Sans), bússola mantida no hero lendo o cursor.
+- [x] Hero refeito a partir de uma referência do usuário (moldura clara arredondada, menu no topo, selo acima do título,
+      título fino, botão branco elevado, painéis do produto à direita). Os painéis mostram: gráfico interativo do custo total
+      da luva (passar o cursor), aviso de reposição e a bússola com "R$ 16,40" (exemplo ilustrativo).
+      A prova social da referência ("30+ times") virou "4 conversas com quem compra" (dado real das entrevistas); nada de número inventado.
+      O inspetor da taste-skill reprova selo, sombras e botão com sombra: são escolha do usuário, rodar com
+      `--allow eyebrow,shadow,button-fx`.
 - [x] Pop-up de inscrição (abre por todos os botões "Entrar na lista de espera"; o cartão da seção final pré-preenche o contato).
 - [x] GSAP instalado e usado (título com máscara, entradas por seção, parallax na foto do perfil).
 - [x] Skills instaladas: impeccable (`.claude/skills/impeccable`), taste-skill (`.agents/skills/design-taste-frontend`).

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mensura · Cotação inteligente para pequenos negócios</title>
-<meta name="description" content="Compare fornecedores pelo custo total (preço, frete e prazo) e veja o efeito da compra no caixa antes de fechar. Lista de espera aberta.">
+<title>Mensura · Cotação inteligente de material</title>
+<meta name="description" content="Para negócios que cotam preços e compram material de fornecedores: compare pelo custo total (preço, frete e prazo) e veja o efeito da compra no caixa. Lista de espera aberta.">
 <meta property="og:title" content="Mensura · Cotação inteligente">
 <meta property="og:description" content="Pare de perder horas cotando material. Lista de espera aberta.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1424'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 7l3 9h-6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -153,7 +153,7 @@
   .chart .halo-a { stroke: rgba(229,138,46,.14); stroke-width: 10; fill: none; }
   .chart .guide { stroke: #b9c0cc; stroke-width: 1; }
   .chart .dot { stroke-width: 2.5; fill: #fff; }
-  .chart .months text { font: 500 10px var(--font); fill: #a3abb8; }
+  .chart .months text { font: 500 10px var(--font); fill: #5a6475; }
   .tips { position: absolute; top: -4px; transform: translateX(-50%); display: grid; gap: 4px; justify-items: center; pointer-events: none; transition: left .12s linear; }
   .tip { padding: 5px 10px; border-radius: 5px; font-size: 11px; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .tip-b { background: #e6edf8; color: var(--accent); }
@@ -205,7 +205,7 @@
   /* ===== Intro: frase com miniaturas ===== */
   .intro { padding-block: var(--gap-section) calc(var(--gap-section) * .7); }
   .statement {
-    max-width: 30ch; margin-inline: auto; text-align: center;
+    max-width: 36ch; margin-inline: auto; text-align: center;
     font: 500 clamp(1.5rem, 1rem + 1.6vw, 2.25rem)/1.35 var(--font); letter-spacing: -.015em;
   }
   .thumb {
@@ -213,7 +213,7 @@
     border-radius: .14em; overflow: hidden; background: var(--surface);
   }
   .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .intro .who { margin: 40px auto 0; max-width: 52ch; text-align: center; color: var(--muted); font-size: var(--step-body); }
+  .intro .who { margin: 40px auto 0; max-width: 54ch; text-align: center; color: var(--muted); font-size: var(--step-body); }
   .intro .who b { color: var(--ink); font-weight: 600; }
   @media (max-width: 640px) {
     .statement { text-align: left; font-size: 1.5rem; }
@@ -316,87 +316,77 @@
     .band .cons p { font-size: 15px; }
   }
 
-  /* ===== Preço: tabela grande ===== */
-  .price-sec { padding-block: var(--gap-section); }
-  .ptable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: clamp(1.0625rem, .9rem + .45vw, 1.375rem); }
-  .ptable th, .ptable td { padding: 20px 24px; text-align: left; vertical-align: top; font-weight: 400; }
-  .ptable col.c-label { width: 34%; }
-  .ptable thead th { vertical-align: bottom; padding-top: 28px; padding-bottom: 28px; }
-  .ptable thead th:first-child h2 { font-size: var(--step-head); }
-  .ptable .plan { font: 700 clamp(1.5rem, 1rem + 1.6vw, 2.75rem)/1 var(--font); letter-spacing: -.02em; display: block; }
-  .ptable .amt { display: block; margin-top: 10px; font: 400 clamp(1.5rem, 1rem + 1.6vw, 2.75rem)/1 var(--font); letter-spacing: -.02em; }
-  .ptable .amt small { font-size: 1rem; letter-spacing: 0; }
-  .ptable .pnote { display: block; margin-top: 10px; font-size: var(--step-small); }
-  .ptable tbody tr:nth-child(odd) th, .ptable tbody tr:nth-child(odd) td { background: var(--surface); }
-  .ptable tbody th { color: var(--muted); }
-  .ptable .rec { background: var(--accent) !important; color: #fff; }
-  .ptable tbody tr:nth-child(odd) .rec { background: var(--accent-2) !important; }
-  .ptable .rec .pnote { color: #d6e0f2; }
-  .ptable tfoot td { padding-top: 24px; padding-bottom: 28px; }
-  .price-cards { display: none; }
-  .price-fine { margin-top: 28px; color: var(--muted); font-size: var(--step-small); }
-  @media (max-width: 860px) {
-    .ptable { display: none; }
-    .price-cards { display: grid; gap: 8px; }
-    .price-sec h2 { font-size: var(--step-head); margin-bottom: 32px; }
-    .pcard { padding: 24px 20px; background: var(--surface); }
-    .pcard.rec { background: var(--accent); color: #fff; }
-    .pcard .plan { font: 700 9vw/1 var(--font); letter-spacing: -.02em; }
-    .pcard .amt { margin-top: 6px; font: 400 9vw/1 var(--font); letter-spacing: -.02em; }
-    .pcard .amt small { font-size: 16px; letter-spacing: 0; }
-    .pcard dl { margin: 24px 0 0; display: grid; gap: 16px; }
-    .pcard dt { color: var(--muted); font-size: 17px; }
-    .pcard.rec dt { color: #d6e0f2; }
-    .pcard dd { margin: 2px 0 0; font-size: 17px; }
-    .pcard .btn { width: 100%; margin-top: 28px; }
+  /* ===== Preço: cards lado a lado (ideia do pricing-02) ===== */
+  .price-sec { padding-block: var(--gap-section); background: #f7f8fa; }
+  .price-head { display: grid; justify-items: center; gap: 16px; text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+  .pill-outline { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 16px; border-radius: 999px; border: 1px solid #d6dbe3; font-size: 14px; color: var(--ink); background: #fff; }
+  .price-head h2 { font-size: var(--step-head); max-width: 18ch; }
+  .price-head p { max-width: 52ch; color: #3d4757; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 980px; margin: 0 auto; align-items: stretch; }
+  .plan-wrap { position: relative; display: flex; }
+  .plan-card {
+    position: relative; flex: 1; display: flex; flex-direction: column; gap: 28px; padding: clamp(24px, 3vw, 36px);
+    border-radius: 18px; background: #fff; border: 1px solid #e1e5eb; /* taste-skill-ignore: card da referência pricing-02 */
   }
-  @media (min-width: 861px) { .price-sec .m-title { display: none; } }
+  .plan-wrap.featured { transform: scale(1.02); z-index: 1; }
+  /* Borda animada do card recomendado */
+  .plan-wrap.featured .ring { position: absolute; inset: -2px; border-radius: 20px; overflow: hidden; }
+  .plan-wrap.featured .ring::before {
+    content: ""; position: absolute; inset: -100%; filter: blur(4px);
+    background: conic-gradient(from 0deg, #2f5597, #8fb0e6, #e9b949, #2f5597); /* taste-skill-ignore: borda animada pedida na referência */
+    animation: spin 3s linear infinite;
+  }
+  .plan-wrap.featured .plan-card { border-color: transparent; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .plan-top { display: grid; gap: 10px; }
+  .plan-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .plan-title h3 { font: 500 1.5rem/1.2 var(--font); letter-spacing: -.015em; color: var(--accent); }
+  .plan-card.muted .plan-title h3 { color: var(--ink); }
+  .rec-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .rec-badge svg { width: 15px; height: 15px; }
+  .plan-desc { color: #3d4757; font-size: 16px; line-height: 1.5; }
+  .plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .plan-price b { font: 500 clamp(2.5rem, 2rem + 2vw, 3.25rem)/1 var(--font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .plan-price span { color: var(--muted); font-size: 16px; }
+  .plan-price small { flex-basis: 100%; font-size: 14px; color: var(--muted); }
+  .sep { height: 1px; background: #e6e9ee; border: 0; margin: 0; } /* taste-skill-ignore: separador do card */
+  .feat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; flex: 1; }
+  .feat-list li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; font-size: 16px; line-height: 1.45; color: #3d4757; }
+  .feat-list svg { width: 18px; height: 18px; margin-top: 2px; }
+  .feat-list .ok svg { color: var(--accent); }
+  .feat-list .no svg { color: #a3abb8; }
+  .plan-card .btn { width: 100%; min-height: 52px; border-radius: 10px; }
+  .plan-note { min-height: 52px; display: grid; place-items: center; border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 15px; text-align: center; padding: 0 16px; }
+  .price-fine { margin-top: 32px; text-align: center; color: var(--muted); font-size: var(--step-small); }
+  @media (max-width: 820px) {
+    .plans { grid-template-columns: 1fr; max-width: 520px; }
+    .plan-wrap.featured { transform: none; order: -1; }
+  }
 
-  /* ===== Para quem: perfis em abas ===== */
-  .who-sec { padding-bottom: var(--gap-section); }
+  /* ===== Para quem é: foto + lista de situações ===== */
+  .who-sec { padding-block: var(--gap-section); }
   .who-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 56px; }
   .who-head h2 { font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem); }
   .who-head h2 .soft { color: var(--muted); display: block; }
-  .profiles { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
-  .tabs { display: grid; gap: 6px; align-content: start; }
-  .tab {
-    min-height: 72px; padding: 12px 16px; border: 0; border-radius: 3px; cursor: pointer; text-align: left;
-    background: var(--surface); display: grid; gap: 4px; transition: background-color .25s ease, color .25s ease;
-  }
-  .tab b { font-weight: 600; font-size: 17px; }
-  .tab span { font-size: 13px; color: var(--muted); }
-  .tab:hover { background: var(--surface-2); }
-  .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
-  .tab[aria-selected="true"] span { color: var(--dark-muted); }
-  .panel[hidden] { display: none; }
-  .panel-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px; margin-bottom: 6px; }
-  .panel-top figure { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: var(--surface); }
-  .panel-top img { width: 100%; height: 100%; object-fit: cover; }
-  .panel-top .quote-box { padding: 24px; border-radius: 3px; background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .panel-top .quote-box p { font: 500 var(--step-lead)/1.3 var(--font); letter-spacing: -.01em; }
-  .panel-top .quote-box small { font-size: var(--step-small); color: var(--muted); }
-  .bands { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .bands li {
-    min-height: 76px; padding: 14px 20px; border-radius: 3px; display: grid; grid-template-columns: 180px 1fr auto; gap: 20px; align-items: center;
-  }
-  .bands li:nth-child(odd) { background: var(--surface); }
-  .bands li:nth-child(even) { background: var(--surface-2); }
-  .bands .freq { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .bands .it b { display: block; font-weight: 600; font-size: 18px; }
-  .bands .it small { display: block; font-size: 14px; color: var(--muted); }
-  .bands .nf { font-size: 15px; color: var(--muted); white-space: nowrap; }
-  .not-for { margin-top: 40px; display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
-  .not-for p { color: var(--ink); max-width: 70ch; }
-  .not-for p b { font-weight: 600; }
+  .who-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 6px; }
+  .who-grid figure { position: relative; margin: 0; border-radius: 3px; overflow: hidden; background: var(--surface); min-height: 360px; }
+  .who-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fits { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
+  .fits li { padding: 22px 24px; border-radius: 3px; display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; }
+  .fits li:nth-child(odd) { background: var(--surface); }
+  .fits li:nth-child(even) { background: var(--surface-2); }
+  .fits li b { font-weight: 600; font-size: 17px; }
+  .fits li span { font-size: 17px; color: var(--ink); line-height: 1.5; }
+  .not-for { margin-top: 32px; max-width: 70ch; }
+  .not-for b { font-weight: 600; }
   .illus { color: var(--muted); font-size: var(--step-small); }
   @media (max-width: 860px) {
-    .who-head h2 { font-size: 1.75rem; }
     .who-head .btn { width: 100%; }
-    .profiles, .not-for { grid-template-columns: 1fr; gap: 16px; }
-    .tabs { grid-template-columns: 1fr 1fr; }
-    .tab { min-height: 60px; }
-    .panel-top { grid-template-columns: 1fr; }
-    .bands li { grid-template-columns: 1fr; gap: 4px; padding: 16px; }
+    .who-head h2 { font-size: 1.75rem; }
+    .who-grid { grid-template-columns: 1fr; }
+    .who-grid figure { min-height: 0; aspect-ratio: 16 / 10; }
+    .who-grid img { position: static; }
+    .fits li { grid-template-columns: 1fr; gap: 4px; padding: 18px; }
   }
 
   /* ===== Chamada final: o primeiro passo já aberto ===== */
@@ -433,46 +423,35 @@
     .ui-card .btn { min-height: 52px; }
   }
 
-  /* ===== Rodapé em blocos ===== */
-  footer { padding: 10px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
-  .tile { padding: 24px; border-radius: 3px; background: var(--surface); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-  .t-state { grid-column: span 4; }
-  .t-state p { font: 500 1.5rem/1.35 var(--font); letter-spacing: -.01em; }
-  .t-state small { font-size: 13px; color: var(--muted); line-height: 1.5; }
-  .t-state small a { color: inherit; }
-  .t-nav { grid-column: span 3; }
-  .t-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .t-nav a, .t-nav button { font-size: 16px; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
-  .t-nav a:hover, .t-nav button:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .t-time { grid-column: span 2; }
-  .t-time b { font: 600 1.5rem/1 var(--font); font-variant-numeric: tabular-nums; }
-  .t-time span, .t-mail span { font-size: 15px; color: var(--muted); }
-  .t-mail { grid-column: span 3; }
-  .t-mail a { font: 500 1.25rem/1.2 var(--font); text-underline-offset: 4px; word-break: break-all; }
-  .t-word { grid-column: span 8; min-height: 320px; background: var(--dark); color: #fff; display: grid; place-items: center; }
-  .t-word .wm { display: flex; align-items: center; gap: .12em; font: 700 clamp(3.25rem, 9vw, 9.5rem)/1 var(--font); letter-spacing: -.04em; }
-  .t-word .wm svg { width: .78em; height: .78em; }
-  .t-cta { grid-column: span 4; min-height: 320px; background: var(--accent); color: #fff; text-decoration: none; border: 0; cursor: pointer; text-align: left; font: inherit; transition: background-color .25s ease; }
-  .t-cta:hover { background: var(--accent-2); }
-  .t-cta b { font: 600 1.75rem/1.3 var(--font); letter-spacing: -.01em; }
-  .t-cta svg { align-self: flex-end; width: 64px; height: 64px; transition: transform .3s var(--ease); }
-  .t-cta:hover svg { transform: translate(6px, -6px); }
+  /* ===== Rodapé: moldura clara, como o hero ===== */
+  .foot-wrap { background: #e9ecf1; padding: clamp(8px, 2vw, 28px); }
+  .foot {
+    border-radius: 22px; background: #f7f8fa; box-shadow: 0 0 0 1px #ffffff inset; /* taste-skill-ignore: moldura igual à do hero */
+    padding: clamp(28px, 4vw, 56px) clamp(20px, 3.4vw, 48px) 0; overflow: hidden;
+  }
+  .foot-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: clamp(24px, 3vw, 40px); }
+  .foot-cta p { font: 400 clamp(1.75rem, 1.2rem + 2vw, 3rem)/1.1 var(--font); letter-spacing: -.03em; max-width: 20ch; }
+  .foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 32px; padding: 32px 0; }
+  .foot-cols h2 { font: 600 14px/1.3 var(--font); letter-spacing: 0; color: var(--ink); margin-bottom: 14px; }
+  .foot-cols p, .foot-cols li, .foot-cols a, .foot-cols button { font-size: 15px; line-height: 1.55; color: #3d4757; }
+  .foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .foot-cols a, .foot-cols button { text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .foot-cols a:hover, .foot-cols button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .foot-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 1.25rem/1 var(--font); margin-bottom: 14px; }
+  .foot-brand svg { width: 26px; height: 26px; }
+  .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 8px 0 24px; font-size: 13px; color: var(--muted); }
+  .foot-bottom span { max-width: 75ch; }
+  .foot-bottom a { color: inherit; }
+  .foot-mark {
+    display: flex; align-items: center; justify-content: center; gap: .1em; margin-bottom: -.2em;
+    font: 600 clamp(4rem, 17vw, 16rem)/1 var(--font); letter-spacing: -.05em; color: #848e9d; user-select: none;
+  }
+  .foot-mark svg { width: .72em; height: .72em; }
   @media (max-width: 860px) {
-    footer { grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
-    .tile { padding: 20px; min-height: 0; }
-    .t-word { grid-column: 1 / -1; min-height: 160px; order: -2; }
-    .t-cta { grid-column: 1 / -1; min-height: 160px; order: -1; }
-    .t-nav, .t-mail { grid-column: span 1; }
-    .t-time { grid-column: span 1; }
-    .t-state { grid-column: span 1; }
-    .t-mail a { font-size: 1rem; }
-    .t-state p { font-size: 1.125rem; }
-    .t-word .wm { font-size: 14vw; }
+    .foot-cols { grid-template-columns: 1fr 1fr; }
+    .foot-cta .btn-soft { width: 100%; }
   }
-  @media (max-width: 420px) {
-    footer { grid-template-columns: 1fr; }
-    .t-nav, .t-mail, .t-time, .t-state { grid-column: auto; }
-  }
+  @media (max-width: 480px) { .foot-cols { grid-template-columns: 1fr; } }
 
   /* ===== Pop-up da lista de espera ===== */
   dialog.modal {
@@ -539,20 +518,20 @@
       <div class="hero-copy">
         <p class="badge" data-hero-fade>
           <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 6l4 10h-8z" fill="currentColor"/></svg>
-          Para quem compra material em pequeno negócio
+          Para negócios que compram de fornecedores
         </p>
         <h1 id="titulo"><span class="line"><span>Cotação inteligente</span></span><span class="line"><span>de material.</span></span></h1>
-        <p class="sub" data-hero-fade>Seus fornecedores e preços num lugar só, comparados pelo custo total: preço, frete e prazo. E o efeito de cada compra no caixa antes de fechar.</p>
+        <p class="sub" data-hero-fade>Para quem precisa cotar preços e comprar material com fornecedores: tudo num lugar só, comparado pelo custo total (preço, frete e prazo), com o efeito de cada compra no caixa.</p>
         <div class="actions" data-hero-fade>
           <button class="btn-soft big" type="button" data-open-form data-cta="hero">Entrar na lista de espera
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <div class="proof">
             <div class="faces" aria-hidden="true">
-              <img src="img/warwick-james-dental-elevators.jpg" alt="" width="1280" height="657" style="object-position:0 50%">
-              <img src="img/bolts-of-fabric-15012162252.jpg" alt="" width="1280" height="962">
-              <img src="img/various-colors-of-oil-paint-tubes-4.jpg" alt="" width="1280" height="1116">
-              <img src="img/wooden-spools-of-sewing-thread-in-different.jpg" alt="" width="1280" height="1223">
+              <img src="img/italian-dyer-s-notebook.jpg" alt="" width="1280" height="960">
+              <img src="img/flaps-held-open-with-clips-that-allow.jpg" alt="" width="1280" height="960">
+              <img src="img/stockroom-stores-at-usair-maintenance-hangar-showing.jpg" alt="" width="1280" height="925">
+              <img src="img/warehouse-filled-with-stacked-pallets-showcasing-efficient.jpg" alt="" width="1280" height="1917">
             </div>
             <b>4</b><span>conversas com quem compra</span>
           </div>
@@ -562,10 +541,10 @@
 
       <div class="bento" data-ui aria-label="Exemplo ilustrativo do Mensura">
         <div class="card c-chart">
-          <h2>Custo total da luva nitrílica M</h2>
+          <h2>Custo total da caixa de papelão 30×20</h2>
           <p class="cap">Preço, frete e prazo somados, mês a mês. Passe o cursor no gráfico.</p>
           <div class="chart" id="chart">
-            <svg viewBox="0 0 360 170" role="img" aria-label="Gráfico ilustrativo: o Fornecedor B sai mais barato no total que o Fornecedor A, que tem o menor preço de etiqueta">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Gráfico ilustrativo da caixa de papelão: o Fornecedor B sai mais barato no total que o Fornecedor A, que tem o menor preço de etiqueta">
               <g class="grid" id="cGrid"></g>
               <path class="halo-b" id="haloB"/><path class="halo-a" id="haloA"/>
               <path class="ln ln-b" id="lnB"/><path class="ln ln-a" id="lnA"/>
@@ -583,9 +562,9 @@
           <h2>Aviso de reposição</h2>
           <p class="cap">Antes de acabar, com tempo para comparar.</p>
           <div class="alerts" aria-hidden="true">
-            <div class="alert a1"><span class="chip">Repor</span><b>Máscara tripla</b><span>restam 3 caixas</span></div>
-            <div class="alert a2"><span class="chip">Repor</span><b>Gaze estéril</b><span>restam 2 pacotes</span></div>
-            <div class="alert a3"><span class="chip">Repor</span><b>Luva nitrílica M</b><span>restam 2 caixas · até sexta</span></div>
+            <div class="alert a1"><span class="chip">Repor</span><b>Fita adesiva</b><span>restam 3 rolos</span></div>
+            <div class="alert a2"><span class="chip">Repor</span><b>Etiqueta adesiva</b><span>resta 1 pacote</span></div>
+            <div class="alert a3"><span class="chip">Repor</span><b>Caixa de papelão</b><span>restam 2 pacotes · até sexta</span></div>
           </div>
         </div>
 
@@ -604,7 +583,7 @@
           </div>
           <div>
             <p class="fig">R$ 16,40</p>
-            <p class="cap">a menos na luva escolhendo pelo custo total, e não pela etiqueta. Exemplo ilustrativo.</p>
+            <p class="cap">a menos na caixa escolhendo pelo custo total, e não pela etiqueta. Exemplo ilustrativo.</p>
           </div>
         </div>
       </div>
@@ -614,16 +593,16 @@
 
   <!-- INTRO: o problema, numa frase -->
   <section class="intro frame" aria-label="O problema">
-    <p class="statement" data-rise>Hoje o preço fica no caderno <span class="thumb"><img src="img/italian-dyer-s-notebook.jpg" alt="caderno antigo de anotações" width="1280" height="960" loading="lazy"></span>, o tecido <span class="thumb"><img src="img/bolts-of-fabric-15012162252.jpg" alt="rolos de tecido estampado" width="1280" height="962" loading="lazy"></span> numa conversa, a tinta <span class="thumb"><img src="img/various-colors-of-oil-paint-tubes-4.jpg" alt="tubos de tinta a óleo" width="1280" height="1116" loading="lazy"></span> noutra. E a compra sai no olhômetro.</p>
-    <p class="who" data-rise>Ouvimos isso de <b>uma clínica, uma loja de roupas, uma artista e uma costureira</b>: horas procurando material, decisão pelo fornecedor de sempre, e o mais barato na etiqueta saindo caro no frete.</p>
+    <p class="statement" data-rise>Hoje o preço fica no caderno <span class="thumb"><img src="img/italian-dyer-s-notebook.jpg" alt="caderno antigo de anotações" width="1280" height="960" loading="lazy"></span>, o estoque na prateleira <span class="thumb"><img src="img/stockroom-stores-at-usair-maintenance-hangar-showing.jpg" alt="almoxarifado com prateleiras" width="1280" height="925" loading="lazy"></span> e o orçamento numa conversa. A compra sai no olhômetro.</p>
+    <p class="who" data-rise>Ouvimos isso em conversas com <b>pequenos negócios que compram material toda semana</b>: horas pedindo preço, decisão pelo fornecedor de sempre e o mais barato na etiqueta saindo caro no frete.</p>
   </section>
 
-  <!-- Os materiais de quem compra -->
-  <div class="strip" aria-label="Materiais de quem vai usar o Mensura">
-    <figure><img src="img/warwick-james-dental-elevators.jpg" style="object-position:0 50%" alt="instrumentos odontológicos" width="1280" height="657" loading="lazy"><figcaption>Clínica</figcaption></figure>
-    <figure><img src="img/bolts-of-fabric-15012162252.jpg" alt="rolos de tecido estampado" width="1280" height="962" loading="lazy"><figcaption>Loja de roupas</figcaption></figure>
-    <figure><img src="img/various-colors-of-oil-paint-tubes-4.jpg" alt="tubos de tinta a óleo" width="1280" height="1116" loading="lazy"><figcaption>Artista</figcaption></figure>
-    <figure><img src="img/wooden-spools-of-sewing-thread-in-different.jpg" alt="carretéis de linha de costura" width="1280" height="1223" loading="lazy"><figcaption>Costureira</figcaption></figure>
+  <!-- O dia a dia de quem compra -->
+  <div class="strip" aria-label="O dia a dia de quem compra material">
+    <figure><img src="img/italian-dyer-s-notebook.jpg" alt="caderno antigo de anotações" width="1280" height="960" loading="lazy"><figcaption>Preço no caderno</figcaption></figure>
+    <figure><img src="img/flaps-held-open-with-clips-that-allow.jpg" alt="caixas de papelão abertas numa prateleira" width="1280" height="960" loading="lazy"><figcaption>Material na prateleira</figcaption></figure>
+    <figure><img src="img/stockroom-stores-at-usair-maintenance-hangar-showing.jpg" style="object-position:50% 40%" alt="almoxarifado com prateleiras e caixas" width="1280" height="925" loading="lazy"><figcaption>Reposição</figcaption></figure>
+    <figure><img src="img/warehouse-filled-with-stacked-pallets-showcasing-efficient.jpg" alt="estoque com caixas empilhadas em prateleiras altas" width="1280" height="1917" loading="lazy"><figcaption>Estoque</figcaption></figure>
   </div>
 
   <!-- SHOWCASE: a lista de compras comparada -->
@@ -632,31 +611,31 @@
       <h2 id="t-como" data-rise>Cada item, comparado pelo custo total.</h2>
       <p data-rise>Toque num item para ver os três fornecedores lado a lado. O de menor preço nem sempre é o que sai mais barato.</p>
     </div>
-    <ul class="board" id="board" data-ui aria-label="Lista de compras de uma clínica (exemplo ilustrativo)"></ul>
+    <ul class="board" id="board" data-ui aria-label="Lista de compras de um pequeno negócio (exemplo ilustrativo)"></ul>
     <div class="board-foot">
       <span>Esta lista no custo total: <b class="num">R$ 258,30</b> · <b class="num">R$ 59,10</b> a menos do que comprar pelo menor preço de etiqueta.</span>
       <span>Exemplo ilustrativo, com fornecedores fictícios.</span>
     </div>
   </section>
 
-  <!-- RECURSOS -->
+  <!-- RECURSOS: as chaves ligam conforme a rolagem -->
   <section class="feats" aria-labelledby="t-feats">
     <div class="feats-head frame">
       <h2 id="t-feats" data-rise>O que o Mensura faz por você.</h2>
       <p data-rise><b>Sem mágica:</b> você registra os preços que recebe dos seus fornecedores, e o Mensura organiza, compara e avisa. No primeiro mês a gente te ajuda a cadastrar tudo.</p>
     </div>
     <div id="bands">
-      <div class="band c1 on">
+      <div class="band c1">
         <div><h3 id="b1">Seus fornecedores e preços num lugar só.</h3><div class="cons"><p><span>Cada item com todos os fornecedores e o último preço que você recebeu. Chega de planilha, caderno e print de conversa.</span></p></div></div>
-        <button class="switch" data-ui type="button" role="switch" aria-checked="true" aria-labelledby="b1"></button>
+        <button class="switch" data-ui type="button" role="switch" aria-checked="false" aria-labelledby="b1"></button>
       </div>
       <div class="band c2">
-        <div><h3 id="b2">Compara pelo custo total, não pela etiqueta.</h3><div class="cons"><p><span>Preço, frete e prazo somados. No exemplo acima, a luva mais barata na etiqueta saía R$ 16,40 mais cara no total.</span></p></div></div>
+        <div><h3 id="b2">Compara pelo custo total, não pela etiqueta.</h3><div class="cons"><p><span>Preço, frete e prazo somados. No exemplo acima, a caixa mais barata na etiqueta saía R$ 16,40 mais cara no total.</span></p></div></div>
         <button class="switch" data-ui type="button" role="switch" aria-checked="false" aria-labelledby="b2"></button>
       </div>
-      <div class="band c3 on">
+      <div class="band c3">
         <div><h3 id="b3">Avisa antes do material acabar.</h3><div class="cons"><p><span>Você descobre que o item está no fim com tempo para comparar, e não na correria.</span></p></div></div>
-        <button class="switch" data-ui type="button" role="switch" aria-checked="true" aria-labelledby="b3"></button>
+        <button class="switch" data-ui type="button" role="switch" aria-checked="false" aria-labelledby="b3"></button>
       </div>
       <div class="band c1">
         <div><h3 id="b4">Avisa quando um preço sobe ou cai.</h3><div class="cons"><p><span>Se um fornecedor mudar o preço, você fica sabendo antes da próxima compra.</span></p></div></div>
@@ -669,126 +648,77 @@
     </div>
   </section>
 
-  <!-- PREÇO -->
+  <!-- PREÇO: dois cards, o de hoje e o com Mensura -->
   <section class="price-sec frame" id="preco" aria-labelledby="t-preco">
-    <h2 class="m-title" aria-hidden="true">Quanto custa</h2>
-    <table class="ptable" data-rise>
-      <colgroup><col class="c-label"><col><col></colgroup>
-      <thead>
-        <tr>
-          <th scope="col"><h2 id="t-preco">Quanto custa</h2></th>
-          <th scope="col"><span class="plan">Do jeito de hoje</span><span class="amt">R$ 0<small> + as horas</small></span><span class="pnote">&nbsp;</span></th>
-          <th scope="col" class="rec"><span class="plan">Com o Mensura</span><span class="amt num">R$ 39,90<small> /mês</small></span><span class="pnote">Preço previsto para o lançamento</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Onde ficam os preços</th><td>Espalhados em caderno, planilha e WhatsApp</td><td class="rec">Num lugar só, item por item</td></tr>
-        <tr><th scope="row">Como você compara</th><td>De cabeça, pelo preço da etiqueta</td><td class="rec">Pelo custo total: preço, frete e prazo</td></tr>
-        <tr><th scope="row">Quando o material acaba</th><td>Você descobre quando já acabou</td><td class="rec">Aviso antes de acabar</td></tr>
-        <tr><th scope="row">Mudança de preço</th><td>Só na hora de pagar</td><td class="rec">Aviso quando sobe ou cai</td></tr>
-        <tr><th scope="row">Efeito no caixa</th><td>No fim do mês</td><td class="rec">Antes de fechar a compra</td></tr>
-        <tr><th scope="row">Para começar</th><td>Do zero</td><td class="rec">Ajuda para cadastrar no 1º mês</td></tr>
-        <tr><th scope="row">Suporte</th><td>Nenhum</td><td class="rec">Pelo WhatsApp</td></tr>
-        <tr><th scope="row">Antes de pagar</th><td>Não se aplica</td><td class="rec">Teste grátis</td></tr>
-      </tbody>
-      <tfoot>
-        <tr><td></td><td></td><td class="rec"><button class="btn light" type="button" data-open-form data-cta="preco">Entrar na lista de espera</button></td></tr>
-      </tfoot>
-    </table>
-
-    <div class="price-cards">
-      <div class="pcard rec">
-        <p class="plan">Com o Mensura</p>
-        <p class="amt num">R$ 39,90<small> /mês, preço previsto</small></p>
-        <dl>
-          <div><dt>Onde ficam os preços</dt><dd>Num lugar só, item por item</dd></div>
-          <div><dt>Como você compara</dt><dd>Pelo custo total: preço, frete e prazo</dd></div>
-          <div><dt>Quando o material acaba</dt><dd>Aviso antes de acabar</dd></div>
-          <div><dt>Mudança de preço</dt><dd>Aviso quando sobe ou cai</dd></div>
-          <div><dt>Efeito no caixa</dt><dd>Antes de fechar a compra</dd></div>
-          <div><dt>Para começar</dt><dd>Ajuda para cadastrar no 1º mês, suporte pelo WhatsApp e teste grátis</dd></div>
-        </dl>
-        <button class="btn light" type="button" data-open-form data-cta="preco">Entrar na lista de espera</button>
+    <div class="price-head">
+      <span class="pill-outline">Quanto custa</span>
+      <h2 id="t-preco" data-rise>Compare antes de decidir.</h2>
+      <p data-rise>O jeito de hoje não custa nada na fatura, mas custa horas e compras mais caras do que precisavam ser.</p>
+    </div>
+    <div class="plans">
+      <div class="plan-wrap" data-plan>
+        <article class="plan-card muted">
+          <div class="plan-top">
+            <div class="plan-title"><h3>Do jeito de hoje</h3></div>
+            <p class="plan-desc">Caderno, planilha e conversas espalhadas no WhatsApp.</p>
+          </div>
+          <div class="plan-price"><b>R$ 0</b><span>+ as horas procurando preço</span></div>
+          <hr class="sep">
+          <ul class="feat-list">
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Preços espalhados em caderno, planilha e WhatsApp</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Comparação de cabeça, pelo preço da etiqueta</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Você descobre que o material acabou quando já acabou</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Mudança de preço só aparece na hora de pagar</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Efeito no caixa só no fim do mês</li>
+          </ul>
+          <p class="plan-note">Sem custo na fatura, mas sem comparação.</p>
+        </article>
       </div>
-      <div class="pcard">
-        <p class="plan">Do jeito de hoje</p>
-        <p class="amt">R$ 0<small> + as horas</small></p>
-        <dl>
-          <div><dt>Onde ficam os preços</dt><dd>Espalhados em caderno, planilha e WhatsApp</dd></div>
-          <div><dt>Como você compara</dt><dd>De cabeça, pelo preço da etiqueta</dd></div>
-          <div><dt>Quando o material acaba</dt><dd>Você descobre quando já acabou</dd></div>
-        </dl>
+
+      <div class="plan-wrap featured" data-plan>
+        <div class="ring" aria-hidden="true"></div>
+        <article class="plan-card">
+          <div class="plan-top">
+            <div class="plan-title">
+              <h3>Com o Mensura</h3>
+              <span class="rec-badge"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 6l4 10h-8z" fill="currentColor"/></svg>Recomendado</span>
+            </div>
+            <p class="plan-desc">Seus fornecedores e preços organizados, comparados pelo custo total e com aviso antes de acabar.</p>
+          </div>
+          <div class="plan-price"><b class="num">R$ 39,90</b><span>/mês</span><small>Preço previsto para o lançamento, uns R$ 1,33 por dia.</small></div>
+          <hr class="sep">
+          <ul class="feat-list">
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fornecedores e preços num lugar só, item por item</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comparação pelo custo total: preço, frete e prazo</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aviso antes do material acabar</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aviso quando um preço sobe ou cai</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Efeito da compra no caixa antes de fechar</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ajuda para cadastrar tudo no 1º mês e suporte pelo WhatsApp</li>
+            <li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Teste grátis antes de pagar</li>
+          </ul>
+          <button class="btn" type="button" data-open-form data-cta="preco">Entrar na lista de espera</button>
+        </article>
       </div>
     </div>
-    <p class="price-fine">Uns R$ 1,33 por dia. O preço final será confirmado no lançamento.</p>
+    <p class="price-fine">O preço final será confirmado no lançamento.</p>
   </section>
 
-  <!-- PARA QUEM -->
+  <!-- PARA QUEM É -->
   <section class="who-sec frame" id="para-quem" aria-labelledby="t-quem">
     <div class="who-head">
       <h2 id="t-quem" data-rise><span class="soft">Feito para quem compra</span>sem setor de compras.</h2>
       <button class="btn dark" type="button" data-open-form data-cta="para-quem">Entrar na lista de espera</button>
     </div>
-    <div class="profiles">
-      <div class="tabs" role="tablist" aria-label="Perfis">
-        <button class="tab" role="tab" id="tab-clinica" aria-controls="p-clinica" aria-selected="true"><b>Clínica</b><span>quem compra é a secretária</span></button>
-        <button class="tab" role="tab" id="tab-loja" aria-controls="p-loja" aria-selected="false" tabindex="-1"><b>Loja de roupas</b><span>revisão a cada 15 dias</span></button>
-        <button class="tab" role="tab" id="tab-artista" aria-controls="p-artista" aria-selected="false" tabindex="-1"><b>Artista</b><span>compra o próprio material</span></button>
-        <button class="tab" role="tab" id="tab-costura" aria-controls="p-costura" aria-selected="false" tabindex="-1"><b>Costureira</b><span>tecido e aviamento</span></button>
-      </div>
-
-      <div>
-        <div class="panel" role="tabpanel" id="p-clinica" aria-labelledby="tab-clinica" tabindex="0">
-          <div class="panel-top">
-            <figure><img src="img/warwick-james-dental-elevators.jpg" style="object-position:0 50%" alt="instrumentos odontológicos sobre fundo cinza" width="1280" height="657" loading="lazy"></figure>
-            <div class="quote-box"><p>Parte do dia da secretária vai em pedir preço e esperar resposta.</p><small>Do que ouvimos numa clínica odontológica</small></div>
-          </div>
-          <ul class="bands">
-            <li><span class="freq">Toda semana</span><span class="it"><b>Luvas, máscaras e gaze</b><small>Repor antes de acabar no meio do atendimento</small></span><span class="nf">3 fornecedores</span></li>
-            <li><span class="freq">A cada 15 dias</span><span class="it"><b>Descartáveis</b><small>Copos, babadores, sugadores</small></span><span class="nf">2 fornecedores</span></li>
-            <li><span class="freq">Todo mês</span><span class="it"><b>Resina e material de restauração</b><small>Prazo de entrega pesa tanto quanto o preço</small></span><span class="nf">3 fornecedores</span></li>
-          </ul>
-        </div>
-        <div class="panel" role="tabpanel" id="p-loja" aria-labelledby="tab-loja" tabindex="0" hidden>
-          <div class="panel-top">
-            <figure><img src="img/bolts-of-fabric-15012162252.jpg" alt="rolos de tecido estampado lado a lado" width="1280" height="962" loading="lazy"></figure>
-            <div class="quote-box"><p>A revisão das compras acontece a cada 15 dias, e compara pela experiência.</p><small>Do que ouvimos numa loja de roupas</small></div>
-          </div>
-          <ul class="bands">
-            <li><span class="freq">A cada 15 dias</span><span class="it"><b>Peças para revenda</b><small>Preço, frete e prazo de cada fornecedor</small></span><span class="nf">4 fornecedores</span></li>
-            <li><span class="freq">Todo mês</span><span class="it"><b>Sacolas e etiquetas</b><small>Acaba sem avisar, compra no urgente</small></span><span class="nf">2 fornecedores</span></li>
-            <li><span class="freq">Todo mês</span><span class="it"><b>Embalagens de envio</b><small>Frete muda o custo de verdade</small></span><span class="nf">2 fornecedores</span></li>
-          </ul>
-        </div>
-        <div class="panel" role="tabpanel" id="p-artista" aria-labelledby="tab-artista" tabindex="0" hidden>
-          <div class="panel-top">
-            <figure><img src="img/various-colors-of-oil-paint-tubes-4.jpg" alt="tubos de tinta a óleo de várias cores" width="1280" height="1116" loading="lazy"></figure>
-            <div class="quote-box"><p>Uma manhã ou uma tarde inteira procurando material.</p><small>Do que ouvimos de uma artista</small></div>
-          </div>
-          <ul class="bands">
-            <li><span class="freq">Toda semana</span><span class="it"><b>Tintas</b><small>Mesma cor, preços e prazos diferentes</small></span><span class="nf">3 fornecedores</span></li>
-            <li><span class="freq">Todo mês</span><span class="it"><b>Telas e suportes</b><small>Frete de peça grande pesa no total</small></span><span class="nf">2 fornecedores</span></li>
-            <li><span class="freq">A cada 2 meses</span><span class="it"><b>Pincéis e solventes</b><small>Achou mais barato depois de comprar</small></span><span class="nf">2 fornecedores</span></li>
-          </ul>
-        </div>
-        <div class="panel" role="tabpanel" id="p-costura" aria-labelledby="tab-costura" tabindex="0" hidden>
-          <div class="panel-top">
-            <figure><img src="img/wooden-spools-of-sewing-thread-in-different.jpg" alt="carretéis de linha de costura em várias cores" width="1280" height="1223" loading="lazy"></figure>
-            <div class="quote-box"><p>Sem um jeito simples de comparar, a compra vai pro fornecedor de sempre.</p><small>Do que ouvimos de uma costureira</small></div>
-          </div>
-          <ul class="bands">
-            <li><span class="freq">Toda semana</span><span class="it"><b>Linhas e aviamentos</b><small>Repor antes de parar a encomenda</small></span><span class="nf">3 fornecedores</span></li>
-            <li><span class="freq">A cada 15 dias</span><span class="it"><b>Tecidos</b><small>Preço por metro mais frete</small></span><span class="nf">3 fornecedores</span></li>
-            <li><span class="freq">Todo mês</span><span class="it"><b>Zíperes e botões</b><small>Informação espalhada no caderno</small></span><span class="nf">2 fornecedores</span></li>
-          </ul>
-        </div>
-        <p class="illus" style="margin-top:16px">Frequências e itens ilustrativos, montados a partir das conversas.</p>
-      </div>
+    <div class="who-grid">
+      <figure><img src="img/warehouse-filled-with-stacked-pallets-showcasing-efficient.jpg" alt="estoque com caixas empilhadas em prateleiras altas" width="1280" height="1917" loading="lazy"></figure>
+      <ul class="fits">
+        <li><b>Quem compra</b><span>Você mesmo, um sócio ou alguém da equipe. Sem um setor só para isso.</span></li>
+        <li><b>O que compra</b><span>Material e insumos que acabam e precisam de reposição com frequência.</span></li>
+        <li><b>De quem</b><span>De mais de um fornecedor, e às vezes fica na dúvida de onde sai melhor.</span></li>
+        <li><b>Onde anota</b><span>Em planilha, caderno ou conversa de WhatsApp, e a informação se perde.</span></li>
+      </ul>
     </div>
-    <div class="not-for">
-      <span></span>
-      <p><b>Talvez não seja para você</b> se compra direto da fábrica, com fornecedor e preço fechados em contrato, ou se sua empresa já tem um setor de compras com sistema próprio.</p>
-    </div>
+    <p class="not-for"><b>Talvez não seja para você</b> se compra direto da fábrica, com fornecedor e preço fechados em contrato, ou se sua empresa já tem um setor de compras com sistema próprio.</p>
   </section>
 
   <!-- CHAMADA FINAL -->
@@ -821,35 +751,46 @@
   </section>
 </main>
 
-<footer>
-  <div class="tile t-state">
-    <p>Cotação inteligente para quem compra material em pequeno negócio.</p>
-    <small>Produto em construção; exemplos ilustrativos. Fotos: <span id="credits">caderno, “Italian Dyer's Notebook” (domínio público); tecidos, Bernard Spragg (CC0); tintas e linhas, W.carter (CC BY 4.0 / CC BY-SA 4.0); instrumentos, Sadandy (CC BY-SA 4.0); via Wikimedia Commons.</span></small>
+<footer class="foot-wrap">
+  <div class="foot">
+    <div class="foot-cta">
+      <p>Compre pelo custo total, não pela etiqueta.</p>
+      <button class="btn-soft big" type="button" data-open-form data-cta="rodape">Entrar na lista de espera
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <p class="foot-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 6l4 10h-8z" fill="currentColor"/><path d="M12 16h8l-4 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Mensura</p>
+        <p>Cotação inteligente para negócios que compram material de fornecedores. Produto em construção.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Navegue</h2>
+        <ul>
+          <li><a href="#como">Como funciona</a></li>
+          <li><a href="#preco">Quanto custa</a></li>
+          <li><a href="#para-quem">Para quem é</a></li>
+          <li><button type="button" data-open-form data-cta="rodape-link">Lista de espera</button></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="mailto:mensuralive@gmail.com">mensuralive@gmail.com</a></li>
+          <li>Começando por Pernambuco</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Seus dados</h2>
+        <p>Usamos seu contato só para avisar quando o teste abrir. Para apagar, escreva para <a href="mailto:mensuralive@gmail.com">mensuralive@gmail.com</a>.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mensura · Exemplos e valores da página são ilustrativos.</span>
+      <span>Fotos via Wikimedia Commons: caderno, “Italian Dyer's Notebook” (domínio público); caixas, WillNemoy (CC BY-SA 4.0); almoxarifado, Jet Lowe (domínio público); estoque, Shixart1985 (CC BY 2.0).</span>
+    </div>
+    <p class="foot-mark" aria-hidden="true">Mensura<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 6l4 10h-8z" fill="currentColor"/><path d="M12 16h8l-4 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></p>
   </div>
-  <nav class="tile t-nav" aria-label="Rodapé">
-    <ul>
-      <li><a href="#como">Como funciona</a></li>
-      <li><a href="#preco">Quanto custa</a></li>
-      <li><a href="#para-quem">Para quem é</a></li>
-      <li><button type="button" data-open-form data-cta="rodape">Lista de espera</button></li>
-    </ul>
-    <span class="illus">Começando por Pernambuco</span>
-  </nav>
-  <div class="tile t-time">
-    <span>Recife, PE</span>
-    <b id="clock" class="num">--:--</b>
-  </div>
-  <div class="tile t-mail">
-    <span>Fale com a gente</span>
-    <a href="mailto:mensuralive@gmail.com">mensuralive@gmail.com</a>
-  </div>
-  <div class="tile t-word" aria-hidden="true">
-    <span class="wm">Mensura<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 6l4 10h-8z" fill="currentColor"/><path d="M12 16h8l-4 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-  </div>
-  <button class="tile t-cta" type="button" data-open-form data-cta="rodape-bloco">
-    <b>Entrar na lista de espera</b>
-    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M14 50 50 14M22 14h28v28"/></svg>
-  </button>
 </footer>
 
 <!-- POP-UP: formulário da lista de espera -->
@@ -943,13 +884,13 @@ document.querySelectorAll("[data-cta]").forEach(el => el.addEventListener("click
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 // [item, status, cotações: [fornecedor, preço, frete, dias, nota?]]
 const ITENS = [
-  ["Máscara tripla · cx 50", "ok", [["A", 19.9, 12, 6], ["B", 29.5, 0, 2], ["C", 22.9, 4.9, 3]]],
-  ["Sugador descartável · pct 40", "caiu", [["A", 14.9, 3.5, 5, "preço caiu 8%"], ["B", 19.9, 0, 2], ["C", 17.5, 6.9, 4]]],
-  ["Resina composta A2 · 4 g", "subiu", [["A", 79.9, 22, 7], ["B", 89, 0, 2, "preço subiu 5%"], ["C", 92.4, 9.9, 4]]],
-  ["Luva nitrílica M · cx 100", "repor", [["A", 38.9, 22, 7], ["B", 44.5, 0, 2], ["C", 41, 9.9, 4]]],
-  ["Rolete de algodão · pct 100", "ok", [["A", 7.9, 12, 6], ["B", 13.9, 0, 2], ["C", 9.4, 2.9, 4]]],
-  ["Babador descartável · pct 100", "ok", [["A", 29.9, 12, 6], ["B", 34.9, 0, 2], ["C", 32, 4.9, 3]]],
-  ["Gaze estéril · pct 10", "repor", [["A", 17.1, 4.5, 5], ["B", 23.9, 0, 2], ["C", 19.8, 6.9, 4]]],
+  ["Fita adesiva 48 mm · 6 rolos", "ok", [["A", 19.9, 12, 6], ["B", 29.5, 0, 2], ["C", 22.9, 4.9, 3]]],
+  ["Etiqueta adesiva · 1.000 un", "caiu", [["A", 14.9, 3.5, 5, "preço caiu 8%"], ["B", 19.9, 0, 2], ["C", 17.5, 6.9, 4]]],
+  ["Toner para impressora", "subiu", [["A", 79.9, 22, 7], ["B", 89, 0, 2, "preço subiu 5%"], ["C", 92.4, 9.9, 4]]],
+  ["Caixa de papelão 30×20 · 25 un", "repor", [["A", 38.9, 22, 7], ["B", 44.5, 0, 2], ["C", 41, 9.9, 4]]],
+  ["Saco plástico 30×40 · 100 un", "ok", [["A", 7.9, 12, 6], ["B", 13.9, 0, 2], ["C", 9.4, 2.9, 4]]],
+  ["Papel A4 · resma 500 folhas", "ok", [["A", 29.9, 12, 6], ["B", 34.9, 0, 2], ["C", 32, 4.9, 3]]],
+  ["Álcool 70% · 1 litro", "repor", [["A", 17.1, 4.5, 5], ["B", 23.9, 0, 2], ["C", 19.8, 6.9, 4]]],
   ["Copo descartável 180 ml · 100 un", "ok", [["A", 6.9, 8, 6], ["B", 11.5, 0, 2], ["C", 7.9, 1.9, 3]]],
 ];
 const STATUS = { ok: ["Em dia", "st-ok"], repor: ["Repor", "st-repor"], caiu: ["Preço caiu", "st-caiu"], subiu: ["Preço subiu", "st-subiu"] };
@@ -985,36 +926,16 @@ function openRow(li) {
 board.addEventListener("click", e => { const b = e.target.closest(".row"); if (b) openRow(b.parentElement); });
 openRow(board.children[3]);
 
-/* ===== Frases com chaves ===== */
-document.querySelectorAll("#bands .band").forEach(band => {
+/* ===== Frases com chaves: ligam conforme a página desce, e o clique ainda alterna ===== */
+const bandas = [...document.querySelectorAll("#bands .band")].map(band => {
   const sw = band.querySelector(".switch");
   const set = on => { band.classList.toggle("on", on); sw.setAttribute("aria-checked", on); };
   sw.addEventListener("click", e => { e.stopPropagation(); set(sw.getAttribute("aria-checked") !== "true"); });
   band.addEventListener("click", () => set(sw.getAttribute("aria-checked") !== "true"));
+  return { band, set };
 });
-
-/* ===== Abas de perfil ===== */
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(t, focus) {
-  tabs.forEach(x => {
-    const on = x === t;
-    x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
-    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-  });
-  if (focus) t.focus();
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => selectTab(t));
-  t.addEventListener("keydown", e => {
-    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
-  });
-});
-
-/* ===== Relógio de Recife ===== */
-const clock = document.getElementById("clock");
-const tick = () => { clock.textContent = new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Recife", hour: "2-digit", minute: "2-digit" }); };
-tick(); setInterval(tick, 15000);
+// Sem GSAP ou com movimento reduzido, tudo já começa ligado
+if (!window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) bandas.forEach(b => b.set(true));
 
 /* ===== Pop-up e formulário ===== */
 const modal = document.getElementById("modal");
@@ -1085,7 +1006,7 @@ form.addEventListener("submit", async e => {
   }
 });
 
-/* ===== Gráfico do hero: custo total da luva por fornecedor (exemplo ilustrativo) ===== */
+/* ===== Gráfico do hero: custo total da caixa por fornecedor (exemplo ilustrativo) ===== */
 (() => {
   const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out"];
   const B = [47.9, 46.5, 45.8, 47.2, 45, 44.9, 44.5, 43.9, 45.1, 44.5];
@@ -1192,15 +1113,18 @@ if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
   ScrollTrigger.batch("#board li", { start: "top 92%", once: true, onEnter: b => gsap.from(b, { y: 24, opacity: 0, duration: .6, stagger: .07, ease: "power3.out" }) });
   ScrollTrigger.batch("#bands .band", { start: "top 90%", once: true, onEnter: b => gsap.from(b, { y: 28, opacity: 0, duration: .7, stagger: .08, ease: "power3.out" }) });
-  ScrollTrigger.batch(".ptable tbody tr, .bands li, .tab, footer .tile", { start: "top 94%", once: true, onEnter: b => gsap.from(b, { y: 18, opacity: 0, duration: .55, stagger: .06, ease: "power2.out" }) });
+  ScrollTrigger.batch(".fits li, .foot-cols > *", { start: "top 94%", once: true, onEnter: b => gsap.from(b, { y: 18, opacity: 0, duration: .55, stagger: .06, ease: "power2.out" }) });
+  // Cada chave liga quando sua faixa chega no meio da tela, e desliga se a pessoa voltar
+  bandas.forEach(({ band, set }) => ScrollTrigger.create({ trigger: band, start: "top 62%", onEnter: () => set(true), onLeaveBack: () => set(false) }));
+  // Cards de preço entram deslizando da esquerda, um depois do outro
+  gsap.from("[data-plan]", { x: -60, opacity: 0, duration: .6, stagger: .25, ease: "power2.inOut", scrollTrigger: { trigger: ".plans", start: "top 80%", once: true } });
+  gsap.from(".feat-list li", { x: -12, opacity: 0, duration: .4, stagger: .04, ease: "power2.out", scrollTrigger: { trigger: ".plans", start: "top 70%", once: true } });
   gsap.from(".thumb img", { scale: 1.6, duration: 1.4, ease: "power3.out", stagger: .09, scrollTrigger: { trigger: ".statement", start: "top 85%", once: true } });
   gsap.utils.toArray(".strip img").forEach((img, i) => {
     gsap.fromTo(img, { scale: 1.18, yPercent: -6 }, { scale: 1.04, yPercent: 6, ease: "none", scrollTrigger: { trigger: ".strip", start: "top bottom", end: "bottom top", scrub: true } });
   });
-  // A foto do perfil se move devagar com a rolagem
-  gsap.utils.toArray(".panel-top img").forEach(img => {
-    gsap.fromTo(img, { scale: 1.12, yPercent: -4 }, { scale: 1, yPercent: 4, ease: "none", scrollTrigger: { trigger: ".profiles", start: "top bottom", end: "bottom top", scrub: true } });
-  });
+  // A foto de "Para quem é" se move devagar com a rolagem
+  gsap.fromTo(".who-grid img", { scale: 1.12, yPercent: -4 }, { scale: 1, yPercent: 4, ease: "none", scrollTrigger: { trigger: ".who-grid", start: "top bottom", end: "bottom top", scrub: true } });
 }
 </script>
 </body>

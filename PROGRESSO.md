@@ -32,7 +32,7 @@ Feito:
       da luva (passar o cursor), aviso de reposição e a bússola com "R$ 16,40" (exemplo ilustrativo).
       A prova social da referência ("30+ times") virou "4 conversas com quem compra" (dado real das entrevistas); nada de número inventado.
       O inspetor da taste-skill reprova selo, sombras e botão com sombra: são escolha do usuário, rodar com
-      `--allow eyebrow,shadow,button-fx`.
+      `--allow eyebrow,shadow,button-fx,hairline` (o separador dos cards de preço também vem da referência).
 - [x] Pop-up de inscrição (abre por todos os botões "Entrar na lista de espera"; o cartão da seção final pré-preenche o contato).
 - [x] GSAP instalado e usado (título com máscara, entradas por seção, parallax na foto do perfil).
 - [x] Skills instaladas: impeccable (`.claude/skills/impeccable`), taste-skill (`.agents/skills/design-taste-frontend`).
@@ -48,6 +48,15 @@ Pendente (precisa de pessoa):
 - [x] Inspetor da taste-skill: 0 FAIL em 1440/768/390
       (`node .claude/skills/design-taste-frontend/scripts/inspect.mjs site/index.html`; capturas em `.taste-skill/inspect/`).
       Avisos que ficaram: 19 tamanhos de fonte (parte vem dos fragmentos de interface), nenhum vídeo, um respiro antes da chamada final.
+- [x] Copy sem nicho (pedido do usuário em 2026-10-29): a página fala com "negócios que cotam preços e compram material
+      de fornecedores". Saíram clínica, loja de roupas, artista e costureira (textos, abas e fotos). Itens do quadro e do
+      gráfico agora são genéricos (caixa de papelão, fita, etiqueta, toner…), com os mesmos números ilustrativos.
+- [x] "O que o Mensura faz": as chaves começam desligadas e ligam uma a uma conforme a rolagem (ScrollTrigger, desligam ao
+      voltar). Sem GSAP ou com movimento reduzido, começam ligadas.
+- [x] "Quanto custa" em dois cards (ideia do componente React pricing-02 recriada em HTML/CSS/GSAP, porque o site não tem
+      build): "Do jeito de hoje" e "Com o Mensura" (recomendado, borda animada, lista com ✓, entrada deslizando).
+- [x] "Para quem é" virou foto + lista de situações (quem compra, o que, de quem, onde anota). Rodapé novo, claro como o hero.
+- [x] Fotos: caderno, caixas na prateleira, almoxarifado e estoque (Wikimedia Commons, créditos no rodapé).
 - [x] Testado no navegador: pop-up abre, grava no Supabase, contato repetido mostra "Você já estava na lista". Linhas de teste apagadas.
 
 Pendente (pode ser feito por agente):

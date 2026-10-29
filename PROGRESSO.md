@@ -37,7 +37,7 @@ Pendente (precisa de pessoa):
       Implantar → Gerenciar implantações → editar → **Nova versão** (mantém a mesma URL `/exec`).
 - [ ] Testar uma inscrição real com e-mail próprio (`?origem=teste`) e conferir se o e-mail chega.
 - [ ] Publicar: arrastar a pasta `site/` em Netlify → Deploys.
-- [ ] Commit (nada commitado ainda desta etapa).
+- [x] Commit `8c2bd6b` em `main` (não enviado ao GitHub). O binário do impeccable ficou fora do git: em outra máquina, rodar `npx impeccable install`.
 
 - [x] Inspetor da taste-skill: 0 FAIL em 1440/768/390
       (`node .claude/skills/design-taste-frontend/scripts/inspect.mjs site/index.html`; capturas em `.taste-skill/inspect/`).

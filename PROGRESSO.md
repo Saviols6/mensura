@@ -57,6 +57,11 @@ Pendente (precisa de pessoa):
       build): "Do jeito de hoje" e "Com o Mensura" (recomendado, borda animada, lista com ✓, entrada deslizando).
 - [x] "Para quem é" virou foto + lista de situações (quem compra, o que, de quem, onde anota). Rodapé novo, claro como o hero.
 - [x] Fotos: caderno, caixas na prateleira, almoxarifado e estoque (Wikimedia Commons, créditos no rodapé).
+- [x] Faixa de fotos reduzida a duas (caderno e reposição), menores e lado a lado. Quadro "Cada item, comparado" com só
+      3 itens (etiqueta, caixa de papelão aberta, toner): R$ 151,90 no total, R$ 29,30 a menos que pelo menor preço de etiqueta.
+- [x] Faixa de fotos removida e linha de créditos tirada do rodapé (pedido do usuário).
+- [x] Licença das fotos: crédito discreto num "Créditos das fotos" recolhível no fim do rodapé (escolha do usuário).
+      Ao trocar ou incluir fotos CC BY / CC BY-SA, atualizar esse bloco.
 - [x] Testado no navegador: pop-up abre, grava no Supabase, contato repetido mostra "Você já estava na lista". Linhas de teste apagadas.
 
 Pendente (pode ser feito por agente):

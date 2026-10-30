@@ -138,16 +138,6 @@
   .hero h1 .line > span { display: block; }
   .hero .sub { margin-top: 14px; max-width: 46ch; color: var(--text-2); font-size: var(--step-body); line-height: 1.55; }
   .hero .actions { margin-top: auto; padding-top: 40px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
-  .proof {
-    /* taste-skill-ignore: cartão de prova social da referência */
-    display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px 14px 14px; border-radius: 12px; background: #fff;
-    box-shadow: 0 1px 2px rgba(0,0,0,.06);
-  }
-  .faces { display: flex; }
-  .faces img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -10px; background: var(--surface); }
-  .faces img:first-child { margin-left: 0; }
-  .proof b { font: 400 2.25rem/1 var(--font); letter-spacing: -.03em; }
-  .proof span { font-size: 13px; line-height: 1.3; color: var(--muted); max-width: 12ch; }
   .hero .note { margin-top: 14px; font-size: var(--step-small); color: var(--muted); }
 
   /* Painéis do produto (fragmentos de interface) */
@@ -212,7 +202,6 @@
     .hero-body { grid-template-columns: 1fr; }
     .hero .actions { padding-top: 28px; }
     .hero .actions .btn-soft.big { flex: 1 1 100%; }
-    .proof { flex: 1 1 100%; }
   }
   @media (max-width: 520px) {
     .hero h1 { font-size: 9.4vw; }
@@ -554,15 +543,6 @@
           <button class="btn-soft big" type="button" data-open-form data-cta="hero">Entrar na lista de espera
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <div class="proof">
-            <div class="faces" aria-hidden="true">
-              <img src="img/italian-dyer-s-notebook.jpg" alt="" width="1280" height="960">
-              <img src="img/flaps-held-open-with-clips-that-allow.jpg" alt="" width="1280" height="960">
-              <img src="img/stockroom-stores-at-usair-maintenance-hangar-showing.jpg" alt="" width="1280" height="925">
-              <img src="img/warehouse-filled-with-stacked-pallets-showcasing-efficient.jpg" alt="" width="1280" height="1917">
-            </div>
-            <b>4</b><span>conversas com quem compra</span>
-          </div>
         </div>
         <p class="note" data-hero-fade>Produto em construção. Entrar na lista é grátis.</p>
       </div>
@@ -809,7 +789,7 @@
       <span>© 2026 Mensura · Exemplos e valores da página são ilustrativos.</span>
       <details class="credits">
         <summary>Créditos das fotos</summary>
-        <p>Via Wikimedia Commons: estoque, Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>); caixas, WillNemoy (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>); caderno, “Italian Dyer's Notebook”, e almoxarifado, Jet Lowe (domínio público).</p>
+        <p>Via Wikimedia Commons: estoque, Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>); caderno, “Italian Dyer's Notebook”, e almoxarifado, Jet Lowe (domínio público).</p>
       </details>
     </div>
     <p class="foot-mark" aria-hidden="true">Mensura<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 6l4 10h-8z" fill="currentColor"/><path d="M12 16h8l-4 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></p>

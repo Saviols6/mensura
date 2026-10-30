@@ -66,6 +66,13 @@ Pendente (precisa de pessoa):
 - [x] Profundidade: todas as seções viram painéis com a moldura do hero (`--edge`, `--radius-panel`, `--depth`,
       `--depth-dark`) sobre o fundo `--frame-bg`. Marca do rodapé escurecida para 4,5:1.
 - [x] "O que o Mensura faz": faixas ligadas alternam só azul (`--accent`) e cinza (`--surface-2`).
+- [x] Cartão "4 conversas com quem compra" removido do hero; foto das caixas (CC BY-SA) saiu do projeto e dos créditos.
+- [ ] **E-mail de confirmação BLOQUEADO (2026-10-29):** o usuário está sem acesso à conta Google do Mensura, dona do
+      Apps Script. Teste do Supabase → URL do script respondeu `{"ok":true}` (código antigo ainda no ar). Saídas:
+      (a) recuperar o acesso e seguir o README; ou (b) criar um Apps Script novo em outra conta Google, colar
+      `backend/Code.gs`, criar `SEGREDO`, implantar como app da Web e trocar a URL em `privado.config`
+      (`update privado.config set valor = '<nova url>' where chave = 'apps_script_url';`). Até lá, inscrições
+      gravam no Supabase normalmente, só sem e-mail.
 - [x] Licença das fotos: crédito discreto num "Créditos das fotos" recolhível no fim do rodapé (escolha do usuário).
       Ao trocar ou incluir fotos CC BY / CC BY-SA, atualizar esse bloco.
 - [x] Testado no navegador: pop-up abre, grava no Supabase, contato repetido mostra "Você já estava na lista". Linhas de teste apagadas.

@@ -60,6 +60,12 @@ Pendente (precisa de pessoa):
 - [x] Faixa de fotos reduzida a duas (caderno e reposição), menores e lado a lado. Quadro "Cada item, comparado" com só
       3 itens (etiqueta, caixa de papelão aberta, toner): R$ 151,90 no total, R$ 29,30 a menos que pelo menor preço de etiqueta.
 - [x] Faixa de fotos removida e linha de créditos tirada do rodapé (pedido do usuário).
+- [x] Cores: uma escala única de azul (`--blue-50` a `--blue-900`, mesmo tom do azul da marca) no `:root`; o azul-marinho quase
+      preto saiu. Cinzas e tinta levemente azulados. Laranja (fornecedor A), amarelo (repor), verde e vermelho (status) ficam.
+- [x] Espaçamento: `--gap-section` menor e uniforme; sem vãos duplos entre seções.
+- [x] Profundidade: todas as seções viram painéis com a moldura do hero (`--edge`, `--radius-panel`, `--depth`,
+      `--depth-dark`) sobre o fundo `--frame-bg`. Marca do rodapé escurecida para 4,5:1.
+- [x] "O que o Mensura faz": faixas ligadas alternam só azul (`--accent`) e cinza (`--surface-2`).
 - [x] Licença das fotos: crédito discreto num "Créditos das fotos" recolhível no fim do rodapé (escolha do usuário).
       Ao trocar ou incluir fotos CC BY / CC BY-SA, atualizar esse bloco.
 - [x] Testado no navegador: pop-up abre, grava no Supabase, contato repetido mostra "Você já estava na lista". Linhas de teste apagadas.

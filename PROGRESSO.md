@@ -42,7 +42,7 @@ Pendente (precisa de pessoa):
       (valor em `backend/segredo.local.txt`), rodar `testarEnvio` uma vez para autorizar o Gmail, e em
       Implantar → Gerenciar implantações → editar → **Nova versão** (mantém a mesma URL `/exec`).
 - [ ] Testar uma inscrição real com e-mail próprio (`?origem=teste`) e conferir se o e-mail chega.
-- [ ] Publicar: arrastar a pasta `site/` em Netlify → Deploys.
+- [x] Publicado no Netlify (2026-10-29). Arrastar a **pasta `site` inteira** (com `img/` e `vendor/`), não só o `index.html`.
 - [x] Commit `8c2bd6b` em `main` (não enviado ao GitHub). O binário do impeccable ficou fora do git: em outra máquina, rodar `npx impeccable install`.
 
 - [x] Inspetor da taste-skill: 0 FAIL em 1440/768/390
@@ -75,6 +75,14 @@ Pendente (precisa de pessoa):
       gravam no Supabase normalmente, só sem e-mail.
 - [x] Licença das fotos: crédito discreto num "Créditos das fotos" recolhível no fim do rodapé (escolha do usuário).
       Ao trocar ou incluir fotos CC BY / CC BY-SA, atualizar esse bloco.
+- [x] Google Analytics (tag `G-JZ3VELH2GP`) no `<head>` do `site/index.html` (2026-11-03). Conta tudo, inclusive
+      localhost e `?origem=teste`: para relatório, filtrar por hostname `mensura-mvp.netlify.app` e excluir `origem=teste`.
+      O funil oficial continua sendo `privado.resumo_funil` no Supabase.
+- [x] Botões padronizados (2026-11-03): todos (`.btn` e `.btn-soft`) têm a borda azul girando do card recomendado de
+      "Quanto custa" (`@property --giro` + `conic-gradient` no border-box; a cor do botão vem de `--fill`). Para no
+      movimento reduzido. O inspetor acusa `gradient` nisso: é pedido do usuário.
+- [x] Supabase: o projeto gratuito **pausa sozinho** depois de dias sem uso e aí a página não grava nada.
+      Reativado em 2026-11-03 (painel → projeto mensura → Restore). Conferir de vez em quando.
 - [x] Testado no navegador: pop-up abre, grava no Supabase, contato repetido mostra "Você já estava na lista". Linhas de teste apagadas.
 
 Pendente (pode ser feito por agente):

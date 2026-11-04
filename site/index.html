@@ -2,6 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZ3VELH2GP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JZ3VELH2GP');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mensura · Cotação inteligente de material</title>
 <meta name="description" content="Para negócios que cotam preços e compram material de fornecedores: compare pelo custo total (preço, frete e prazo) e veja o efeito da compra no caixa. Lista de espera aberta.">
@@ -80,19 +89,32 @@
   /* Botão: um formato só, cantos retos */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-    min-height: 54px; padding: 12px 26px; border: 0; border-radius: 999px; cursor: pointer;
+    min-height: 54px; padding: 12px 26px; border-radius: 999px; cursor: pointer;
     font: 600 1rem/1 var(--font); text-decoration: none; white-space: nowrap;
-    background: var(--accent); color: var(--accent-ink);
-    transition: background-color .2s ease, transform .15s ease;
+    --fill: var(--accent); color: var(--accent-ink);
   }
-  .btn:hover { background: var(--accent-2); }
+  .btn:hover { --fill: var(--accent-2); }
   .btn:active { transform: scale(.97); }
   .btn svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
   .btn:hover svg { transform: translateX(3px); }
-  .btn.light { background: #fff; color: var(--ink); }
-  .btn.light:hover { background: var(--surface-2); }
-  .btn.dark { background: var(--ink); color: #fff; }
-  .btn.dark:hover { background: var(--dark-3); }
+  .btn.light { --fill: #fff; color: var(--ink); }
+  .btn.light:hover { --fill: var(--surface-2); }
+  .btn.dark { --fill: var(--ink); color: #fff; }
+  .btn.dark:hover { --fill: var(--dark-3); }
+
+  /* Todos os botões têm a borda animada do card recomendado de "Quanto custa":
+     a cor do botão (--fill) fica por dentro e o degradê azul gira só na borda */
+  @property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .btn, .btn-soft {
+    border: 2px solid transparent; /* taste-skill-ignore: borda animada igual à do card de preço */
+    background:
+      linear-gradient(var(--fill), var(--fill)) padding-box,
+      conic-gradient(from var(--giro), var(--blue-600), var(--blue-300), var(--blue-100), var(--blue-600)) border-box;
+    animation: giro 3s linear infinite;
+    transition: box-shadow .2s ease, transform .15s ease;
+  }
+  @keyframes giro { to { --giro: 1turn; } }
+  @media (prefers-reduced-motion: reduce) { .btn, .btn-soft { animation: none; } }
 
   /* ===== Hero: moldura clara, título à esquerda, painéis do produto à direita ===== */
   .hero-wrap { padding: var(--edge); }
@@ -114,9 +136,8 @@
   .btn-soft {
     /* taste-skill-ignore: botão branco elevado da referência */
     justify-self: end; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 20px;
-    border: 0; border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; text-decoration: none;
+    border-radius: 10px; --fill: #fff; color: var(--ink); cursor: pointer; text-decoration: none;
     font: 500 15px/1 var(--font); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px -6px rgba(0,0,0,.18);
-    transition: box-shadow .2s ease, transform .15s ease;
   }
   .btn-soft:hover { box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 10px 26px -8px rgba(0,0,0,.28); }
   .btn-soft:active { transform: scale(.97); }
